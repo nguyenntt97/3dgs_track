@@ -1,0 +1,9 @@
+[submodule "third_party/ispace"]
+	path = third_party/ispace
+	url = https://github.com/nguyenntt97/iSpace-v4-multimodal
+[submodule "third_party/RaDe-GS"]
+	path = third_party/RaDe-GS
+	url = https://github.com/HKUST-SAIL/RaDe-GS
+[submodule "third_party/vggt_omega"]
+	path = third_party/vggt_omega
+	url = https://github.com/facebookresearch/vggt-omega.git
