@@ -55,8 +55,9 @@ def head(d, h, out):                                                 # GUESS: de
 
 
 class DeepBA(nn.Module):
-    def __init__(self, d=128, layers=4, head_width=220, conv_width=256):
+    def __init__(self, d=128, layers=4, head_width=220, conv_width=256, eq11="rotated", epi="aspect"):
         super().__init__()
+        self.eq11, self.epi = eq11, epi                                 # ablation switches, see model_opts()
         self.ecam = nn.Parameter(torch.randn(d) * 0.02)
         self.ep, self.em = nn.Linear(14, d), nn.Linear(12, d)
         self.blocks = nn.ModuleList(MPC(d) for _ in range(layers))
@@ -69,7 +70,7 @@ class DeepBA(nn.Module):
 
     def forward(self, s, g):
         """One refinement iteration: state -> delta."""
-        fp, fm = features(s, g)
+        fp, fm = features(s, g, self.epi)
         src, dst, mp, udst = g["src"], g["dst"], g["mp"], g["udst"]
         N, P = len(s["phi"]), len(g["pairs"])
         hc, hp, hm = self.ecam.expand(N, -1), self.ep(fp), self.em(fm)
@@ -80,7 +81,7 @@ class DeepBA(nn.Module):
             dr = self.h_rel(hp); fwd, inv = dr[:P], dr[P:]
             # Eq. 11 averages the prediction for T_ij with minus the one for its inverse. GUESS: the inverse prediction is
             # first rotated into the stored direction's frame (inverse of R' = exp(w) R is exp(-R^T w) R^T).
-            back = lambda v: (s["Rr"] @ v[..., None])[..., 0]
+            back = (lambda v: (s["Rr"] @ v[..., None])[..., 0]) if self.eq11 == "rotated" else (lambda v: v)   # "literal": Eq. 11 as printed
             dt = 0.5 * (fwd[:, :3] - back(inv[:, :3])); dw = 0.5 * (fwd[:, 3:] - back(inv[:, 3:]))
             idx, w = g["stencil"]
             C = hm.shape[-1]
@@ -152,7 +153,12 @@ def residuals(s, g):
 
 
 @torch.no_grad()
-def features(s, g):
+def model_opts(args):
+    """Model switches stored in a checkpoint's args (older checkpoints: the defaults)."""
+    return {k: args.get(k, d) for k, d in (("eq11", "rotated"), ("epi", "aspect"))}
+
+
+def features(s, g, epi="aspect"):
     f, a, ms, md, mp = focal(s["phi"]), g["aspect"], g["msrc"], g["mdst"], g["mp"]
     Rr, tr = both(s["Rr"], s["tr"]); Ra, ta = both(*rel_abs(s, g)); ta = unit(ta)
     ax = torch.cross(ta, tr, dim=-1); sn = ax.norm(dim=-1, keepdim=True)
@@ -163,7 +169,8 @@ def features(s, g):
     xs, xd = rays(g["usrc"], f[ms], a[ms]), rays(g["udst"], f[md], a[md])
     l = torch.cross(tr[mp], (Rr[mp] @ xs[..., None])[..., 0], dim=-1)
     eps = -f[md][:, None] * l[:, :2] * (l * xd).sum(-1, keepdim=True) / (l[:, :2] ** 2).sum(-1, keepdim=True).clamp_min(1e-8)
-    eps = torch.stack([eps[:, 0], eps[:, 1] * a[md]], -1)
+    if epi == "aspect":                                                # GUESS: y in [0,1] units of a non-square image; "literal": Eq. 22 as printed
+        eps = torch.stack([eps[:, 0], eps[:, 1] * a[md]], -1)
     rho, d3, Pd = residuals(s, g)
     c = lambda x: x.clamp(-5, 5)                                      # GUESS: guards against outliers
     return c(fp), torch.cat([g["usrc"], g["udst"], c(eps), c(rho), Pd.norm(dim=-1, keepdim=True).log(), c(d3)], -1)

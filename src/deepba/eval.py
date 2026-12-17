@@ -13,7 +13,7 @@ from classical_ba import refine
 from data import collate, load_scene, subgraph
 from geometry import focal
 from metrics import pair_errors, summarize
-from model import DeepBA, prepare, run
+from model import DeepBA, model_opts, prepare, run
 from wandb_log import Logger
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, default=None, help="only the first N scenes (quick check)")
     ap.add_argument("--wandb", choices=["online", "offline", "off"], default="off")
     a = ap.parse_args()
-    net = DeepBA().cuda().eval(); c = torch.load(a.ckpt, weights_only=False); net.load_state_dict(c["model"])
+    c = torch.load(a.ckpt, weights_only=False); net = DeepBA(**model_opts(c["args"])).cuda().eval(); net.load_state_dict(c["model"])
     rows = {"ours": [], "ours + GT focal": [], "ours + classical BA": []}; names, failed, secs = [], 0, []
     pycolmap.logging.minloglevel = pycolmap.logging.Level.ERROR.value                       # hide harmless solver warnings
     for p in tqdm(sorted((ROOT / "data/co3dv2/matches" / a.split).glob("*.npz"))[:a.limit], desc=f"eval {a.split}", unit="scene", dynamic_ncols=True):

@@ -13,7 +13,7 @@ from tqdm import tqdm
 
 from data import collate, load_scene, sample_train, subgraph
 from metrics import pair_errors, summarize
-from model import DeepBA, detach, gt_terms, init_state, loss_fn, prepare, run, update
+from model import DeepBA, detach, model_opts, gt_terms, init_state, loss_fn, prepare, run, update
 from wandb_log import Logger
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,6 +52,9 @@ def main():
     ap.add_argument("--clip", type=float, default=1.0)
     ap.add_argument("--noise", type=float, default=0.05, help="std of the initial state noise (GUESS)")
     ap.add_argument("--K", type=int, default=100)
+    ap.add_argument("--eq11", choices=["rotated", "literal"], default="rotated", help="relative-pose averaging (GUESS: rotated)")
+    ap.add_argument("--epi", choices=["aspect", "literal"], default="aspect", help="epipolar feature units (GUESS: aspect)")
+    ap.add_argument("--loss-reduce", choices=["mean", "sum"], default="mean", help="over the 24 supervised iterations; Eq. 17 sums")
     ap.add_argument("--max-matches", type=int, default=512)
     ap.add_argument("--overfit", type=int, default=0)
     ap.add_argument("--synthetic", action="store_true")
@@ -86,12 +89,12 @@ def main():
                     g["offsets"] = np.concatenate([[0], np.cumsum(np.bincount(g["pid"], minlength=len(g["pairs"])))])
                     val[k] = g
     print(len(scenes), "training scenes,", len(val), "validation scenes", flush=True)
-    model = DeepBA().cuda(); opt = torch.optim.AdamW(model.parameters(), a.lr, weight_decay=a.wd)
+    model = DeepBA(**model_opts(vars(a))).cuda(); opt = torch.optim.AdamW(model.parameters(), a.lr, weight_decay=a.wd)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda n: lr_factor(n, a.steps, a.warmup, a.anneal))
     start, ck = 0, a.out / "last.pt"
     if a.resume and ck.exists():
         c = torch.load(ck, weights_only=False); model.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"]); start = c["step"]
-        for k, old in (("anneal", "cos"), ("warmup", 500), ("steps", a.steps)):
+        for k, old in (("anneal", "cos"), ("warmup", 500), ("steps", a.steps), ("eq11", "rotated"), ("epi", "aspect"), ("loss_reduce", "mean"), ("noise", 0.05)):
             if c["args"].get(k, old) != getattr(a, k):
                 print(f"warning: this checkpoint was trained with --{k} {c['args'].get(k, old)}, continuing with {getattr(a, k)}", flush=True)
         rng = np.random.default_rng(a.seed + start)
@@ -131,7 +134,7 @@ def main():
         for k in range(a.K):
             if k in late:
                 s, L, parts = step_grad(s, g_t, gt)
-                (L / len(late)).backward()                              # mean instead of sum: only rescales the clip threshold
+                (L / (len(late) if a.loss_reduce == "mean" else 1)).backward()   # mean vs sum only matters through clipping
                 last = parts; first = first or parts
                 s = detach(s)
             else:
