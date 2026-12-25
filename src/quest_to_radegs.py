@@ -52,6 +52,8 @@ def parse_args():
     ap.add_argument("--gopro-scale", type=float, default=0.5, help="GoPro output scale (0.5 -> 1352x760)")
     ap.add_argument("--gopro-time-offset-ms", type=float, default=0.0,
                     help="Added to each GoPro frame's chirp-sync time before posing it (measure with gopro_time_offset.py)")
+    ap.add_argument("--frame-times", type=Path, default=None,
+                    help="preprocess/audit.py timing.json: use the corrected capture time of repeated GoPro frames")
     ap.add_argument("--interval", type=int, default=1, help="Keep every N-th Quest timestamp (all streams)")
     ap.add_argument("--workers", type=int, default=16)
     return ap.parse_args()
@@ -199,12 +201,14 @@ def main():
         traj = LeftTrajectory(left_ts, [np.asarray(quest["left"][t]["transform_matrix"]) @ OPENCV_TO_OPENGL
                                         for t in left_ts])
 
+        fixed = json.loads(a.frame_times.read_text())["frames"] if a.frame_times else None
         dts = []
         for i, ts in enumerate(gp.timestamps):
             if ts not in keep_left or not gp.has_frame(i):
                 continue
             # capture time of the GoPro frame actually stored for this slot
-            t_g = gopro_unix_ms(gp.gopro_frame_indices[i], fps, meta, sync) + a.gopro_time_offset_ms
+            t_g = (fixed[str(ts)]["corrected_ms"] if fixed else gopro_unix_ms(gp.gopro_frame_indices[i], fps, meta, sync))
+            t_g += a.gopro_time_offset_ms
             if t_g not in traj:
                 continue
             dts.append(t_g - ts)
@@ -234,7 +238,8 @@ def main():
     n_pts = write_points_ply(a.prepared / "sparse_pc.ply", model_dir / "points3D.ply")
     (a.out / "conversion.json").write_text(json.dumps({
         "prepared": str(a.prepared), "recording": str(a.recording), "extrinsic": str(a.extrinsic) if a.gopro else None,
-        "interval": a.interval, "gopro_time_offset_ms": a.gopro_time_offset_ms if a.gopro else None, "n_quest": len(images) - n_gopro, "n_gopro": n_gopro, "n_points": n_pts,
+        "interval": a.interval, "gopro_time_offset_ms": a.gopro_time_offset_ms if a.gopro else None,
+        "frame_times": str(a.frame_times) if a.frame_times else None, "n_quest": len(images) - n_gopro, "n_gopro": n_gopro, "n_points": n_pts,
         "world": "metres, Z up (prepare_dataset.py world)", "world_from_colmap": tf.get("world_from_colmap"),
     }, indent=2))
     print(f"[Done] {len(images)} images ({n_gopro} GoPro), {n_pts} points -> {a.out}")

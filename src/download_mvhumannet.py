@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download any part or subset of MVHumanNet / MVHumanNet++ from SharePoint links.
 
-Parses SharePoint folder links from `survey/multi-view_dataset/MVHumanNet++.txt`,
+Parses SharePoint folder links from `survey/human_recon/datasets/MVHumanNet++.txt`,
 lists available parts and files (handling SharePoint pagination and subfolders),
 and downloads selected archives with HTTP Range resume support.
 
@@ -42,7 +42,8 @@ from typing import Iterable
 DEFAULT_LINKS_FILE = (
     Path(__file__).resolve().parent.parent
     / "survey"
-    / "multi-view_dataset"
+    / "human_recon"
+    / "datasets"
     / "MVHumanNet++.txt"
 )
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36"

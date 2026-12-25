@@ -13,3 +13,6 @@
 [submodule "third_party/ggpt"]
 	path = third_party/ggpt
 	url = https://github.com/chenyutongthu/GGPT.git
+[submodule "third_party/CEFFYL"]
+	path = third_party/CEFFYL
+	url = https://github.com/rhodriguerrier/CEFFYL

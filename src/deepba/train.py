@@ -39,6 +39,16 @@ def lr_factor(n, steps, warmup, anneal="cos"):
     return min(up, 0.5 * (1 + math.cos(math.pi * min(1, n / steps))) + 0.01)
 
 
+DEFAULTS = dict(anneal="cos", noise=0.05, eq11="rotated", epi="aspect", loss_reduce="mean")
+
+
+def ablation_tags(a):
+    """wandb tags: 'baseline' or the options that differ from the default guesses, e.g. ['eq11=literal']."""
+    t = [f"{k}={getattr(a, k):g}" if isinstance(getattr(a, k), float) else f"{k}={getattr(a, k)}"
+         for k, d in DEFAULTS.items() if getattr(a, k) != d]
+    return (t or ["baseline"]) + [f"steps={a.steps}", f"batch={a.batch}"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--matches", type=Path, default=ROOT / "data/co3dv2/matches")
@@ -54,6 +64,7 @@ def main():
     ap.add_argument("--K", type=int, default=100)
     ap.add_argument("--eq11", choices=["rotated", "literal"], default="rotated", help="relative-pose averaging (GUESS: rotated)")
     ap.add_argument("--epi", choices=["aspect", "literal"], default="aspect", help="epipolar feature units (GUESS: aspect)")
+    ap.add_argument("--name", default=None, help="wandb run name (default: the output folder name)")
     ap.add_argument("--loss-reduce", choices=["mean", "sum"], default="mean", help="over the 24 supervised iterations; Eq. 17 sums")
     ap.add_argument("--max-matches", type=int, default=512)
     ap.add_argument("--overfit", type=int, default=0)
@@ -99,7 +110,8 @@ def main():
                 print(f"warning: this checkpoint was trained with --{k} {c['args'].get(k, old)}, continuing with {getattr(a, k)}", flush=True)
         rng = np.random.default_rng(a.seed + start)
     wb = Logger(a.out, {k: v for k, v in vars(a).items() if k not in ("out", "matches", "wandb", "resume")} |
-                dict(params=sum(p.numel() for p in model.parameters()), train_scenes=len(scenes)), a.wandb)
+                dict(params=sum(p.numel() for p in model.parameters()), train_scenes=len(scenes)), a.wandb,
+                name=a.name, tags=ablation_tags(a))
     def _step_nograd(s, g):
         with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
             d = model(s, g)

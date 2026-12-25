@@ -14,6 +14,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
+from tqdm import tqdm
 
 cv2.setNumThreads(1)
 
@@ -50,15 +51,18 @@ def main():
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--records", type=Path, default=None, help="use this record list instead of the downloaded manifest")
     ap.add_argument("--splits", nargs="+", default=["test", "train"])
+    ap.add_argument("--out-split", default=None, help="override output subfolder under matches/ (default: record split)")
+    ap.add_argument("--max-gap", type=int, default=0, help="if >0, only match pairs with cyclic frame distance <= max-gap")
     a = ap.parse_args()
     from transformers import EfficientLoFTRForKeypointMatching
     net = EfficientLoFTRForKeypointMatching.from_pretrained("zju-community/efficientloftr").cuda().eval()
     recs = [r for s in a.splits for r in (json.load(open(a.records)) if a.records else manifest(a.root)) if r["split"] == s][:a.limit]
+    out_path = lambda r: a.root / "matches" / (a.out_split or r["split"]) / f"{r['category']}_{r['sequence']}.npz"
+    todo = [r for r in recs if not out_path(r).exists()]
     pool, t0, npairs = ThreadPoolExecutor(16), time.time(), 0
-    for n, r in enumerate(recs):
-        out = a.root / "matches" / r["split"] / f"{r['category']}_{r['sequence']}.npz"
-        if out.exists():
-            continue
+    bar = tqdm(todo, initial=len(recs) - len(todo), total=len(recs), desc="match", unit="seq", dynamic_ncols=True)
+    for n, r in enumerate(bar):
+        out = out_path(r)
         ims = list(pool.map(lambda f: load(a.root / f["path"], a.long_side), r["frames"]))
         h = max(i.shape[0] for i, _ in ims); w = max(i.shape[1] for i, _ in ims)
         h, w = -(-h // 32) * 32, -(-w // 32) * 32
@@ -67,6 +71,9 @@ def main():
             x[k, :i.shape[0], :i.shape[1]] = i / 255.0
         x = torch.from_numpy(x).cuda()[:, None].expand(-1, 3, -1, -1)
         pairs = list(itertools.combinations(range(len(ims)), 2))
+        if a.max_gap > 0:
+            nf = len(ims)
+            pairs = [(i, j) for i, j in pairs if min(j - i, nf - (j - i)) <= a.max_gap]
         cand = []
         for b in range(0, len(pairs), a.batch):
             pb = torch.tensor(pairs[b:b + a.batch])
@@ -102,9 +109,10 @@ def main():
                  f=f_norm, aspect=hw[:, 1] / hw[:, 0], category=r["category"])
         os.replace(tmp, out)
         npairs += len(pairs)
+        rate = npairs / max(time.time() - t0, 1e-6)
+        bar.set_postfix(pairs=f"{len(P)}/{len(pairs)}", matches=off[-1], rate=f"{rate:.1f}/s")
         if n % 20 == 0 or a.limit:
-            print(f"[{n + 1}/{len(recs)}] {out.name}: {len(P)}/{len(pairs)} pairs, {off[-1]} matches, "
-                  f"{npairs / (time.time() - t0):.1f} pairs/s", flush=True)
+            tqdm.write(f"[{len(recs) - len(todo) + n + 1}/{len(recs)}] {out.name}: {len(P)}/{len(pairs)} pairs, {off[-1]} matches, {rate:.1f} pairs/s")
 
 
 if __name__ == "__main__":

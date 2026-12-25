@@ -81,6 +81,19 @@ def parse_args():
     ap.add_argument("--sig-focal", type=float, default=0.2)
     ap.add_argument("--sig-dist", type=float, default=0.2)
     ap.add_argument("--seed", type=int, default=0)
+    # preprocessing pipeline / benchmark (all off by default)
+    ap.add_argument("--frame-times", type=Path, default=None,
+                    help="preprocess/audit.py timing.json: use the corrected capture time of repeated GoPro frames")
+    ap.add_argument("--time-overrides", type=Path, default=None, help="json {image name: time ms}, replaces the base time")
+    ap.add_argument("--holdout", type=Path, default=None,
+                    help="split json with images {name: label}: excluded from the fit, their pose is predicted and "
+                         "their reprojection errors are written to holdout_obs.npz")
+    ap.add_argument("--drop-streams", nargs="*", default=[], choices=["right", "gopro"], help="ignore these observations")
+    ap.add_argument("--time-range", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                    help="only use observations in this fraction of the recording, e.g. 0 0.5")
+    ap.add_argument("--refine-quest-readout", action="store_true", help="solve a rolling-shutter readout shared by both Quest cameras")
+    ap.add_argument("--refine-quest-lens", action="store_true", help="solve focal scale, k1, k2 of each Quest camera")
+    ap.add_argument("--no-dataset", action="store_true", help="stop after ba_result.json")
     return ap.parse_args()
 
 
@@ -106,7 +119,8 @@ def so3_exp(w):
 
 # ----------------------------------------------------------------------------- the model
 class Model:
-    """Parameter layout: [knots (nk*6) | eta_R (6) | eta_G (6) | d_L d_R d_G (3) | drift r | readout rho | focal | k1 | k2]"""
+    """Parameter layout: [knots (nk*6) | eta_R (6) | eta_G (6) | d_L d_R d_G (3) | drift r | readout rho | focal | k1 | k2
+    | Quest readout | left focal k1 k2 | right focal k1 k2]"""
 
     def __init__(self, a, traj, T_LR0, T_LG0, t_lo, t_hi, t_mid):
         self.a = a
@@ -117,7 +131,8 @@ class Model:
         self.o_eta = {1: nk6, 2: nk6 + 6}
         self.o_d = nk6 + 12
         self.o_r, self.o_rho, self.o_f, self.o_k = nk6 + 15, nk6 + 16, nk6 + 17, nk6 + 18
-        self.n = nk6 + 20
+        self.o_q = nk6 + 20
+        self.n = nk6 + 27
         self.t_mid = t_mid
         # dense trajectory
         ts = traj["t_ms"]
@@ -140,6 +155,8 @@ class Model:
             self.active[self.o_f] = False
         if not a.refine_gopro_distortion:
             self.active[self.o_k:self.o_k + 2] = False
+        self.active[self.o_q] = getattr(a, "refine_quest_readout", False)
+        self.active[self.o_q + 1:self.o_q + 7] = getattr(a, "refine_quest_lens", False)
         fix = set(a.fix)
         if "gopro_ext_t" in fix:
             self.active[self.o_eta[2] + 3:self.o_eta[2] + 6] = False
@@ -162,6 +179,7 @@ class Model:
         t = ob["t"] + th[self.o_d + ob["s"]]
         g = ob["s"] == 2
         t = t + g * (th[self.o_r] * 1e-6 * (ob["t"] - self.t_mid) + th[self.o_rho] * (ob["uv"][:, 1] - ob["cy"]) / ob["H"])
+        t = t + ~g * th[self.o_q] * (ob["uv"][:, 1] - ob["cy"]) / ob["H"]
         return t
 
     def local_index(self, th, ob):
@@ -185,6 +203,10 @@ class Model:
         idx[g, 21] = self.o_f
         idx[g, 22] = self.o_k
         idx[g, 23] = self.o_k + 1
+        idx[~g, 20] = self.o_q
+        for sid in (0, 1):
+            for q in range(3):
+                idx[s == sid, 21 + q] = self.o_q + 1 + 3 * sid + q
         inactive = ~self.active[idx.clamp(min=0)]
         idx[inactive] = -1
         return idx, j, k
@@ -196,7 +218,8 @@ class Model:
     def residual(self, loc, X, c):
         """loc (K,24): [xi_k(6), xi_k+1(6), eta(6), d, r, rho, focal, k1, k2]; X (K,3) world point."""
         g = c["g"]
-        tau = c["t"] + loc[:, 18] + g * (loc[:, 19] * 1e-6 * (c["t"] - self.t_mid) + loc[:, 20] * c["row"])
+        # unused slots are zero, so the Quest cameras keep a global-shutter pinhole model unless --refine-quest-* is given
+        tau = c["t"] + loc[:, 18] + g * loc[:, 19] * 1e-6 * (c["t"] - self.t_mid) + loc[:, 20] * c["row"]
         # dense trajectory
         al = ((tau - c["tj"]) / c["dtj"])[:, None]
         RL = c["Rj"] @ so3_exp(al * c["omj"])
@@ -213,11 +236,11 @@ class Model:
         R = Rc @ Rx
         p = (Rc @ tx[..., None])[..., 0] + pc
         Xc = (R.transpose(-1, -2) @ (X - p)[..., None])[..., 0]
-        fs = 1 + g * loc[:, 21]
+        fs = 1 + loc[:, 21]
         z = Xc[:, 2]
         x, y = Xc[:, 0] / z, Xc[:, 1] / z
         r2 = x * x + y * y
-        dfac = 1 + g * (loc[:, 22] * r2 + loc[:, 23] * r2 * r2)
+        dfac = 1 + loc[:, 22] * r2 + loc[:, 23] * r2 * r2
         u = c["fx"] * fs * x * dfac + c["cx"]
         v = c["fy"] * fs * y * dfac + c["cy"]
         return torch.stack([u, v], -1) - c["uv"]
@@ -283,6 +306,8 @@ class Model:
         add({self.o_f: 1.0}, 0.0, a.sig_focal)
         add({self.o_k: 1.0}, 0.0, a.sig_dist)
         add({self.o_k + 1: 1.0}, 0.0, a.sig_dist)
+        for q, sig in enumerate((a.sig_readout_ms, *2 * (a.sig_focal, a.sig_dist, a.sig_dist))):
+            add({self.o_q + q: 1.0}, 0.0, sig)
         P = torch.zeros(len(rows), self.n, dtype=DT, device=DEV)
         for i, r in enumerate(rows):
             for col, v in r.items():
@@ -562,7 +587,15 @@ def main():
     T_LG0 = np.asarray(json.loads(a.extrinsic.read_text())["T_quest_left_from_gopro"])
     g_times = gopro_raw_times_ms(a.recording)
 
+    if a.frame_times:
+        fixed = json.loads(a.frame_times.read_text())["frames"]
+        g_times = {ts: fixed[str(ts)]["corrected_ms"] for ts in g_times}
+    overrides = json.loads(a.time_overrides.read_text()) if a.time_overrides else {}
+    held = json.loads(a.holdout.read_text())["images"] if a.holdout else {}
+
     def base_time(name):
+        if name in overrides:
+            return overrides[name]
         return g_times[slot_ts(name)] if stream_of(name) == "gopro" else float(slot_ts(name))
 
     tr = load_tracks(a.tracks)
@@ -576,6 +609,17 @@ def main():
 
     # observations: keep points with >= min_track views, subsample points (all GoPro-observed points first)
     obs_img, obs_uv, obs_pt = tr["obs_img"], tr["obs_uv"], tr["obs_pt"]
+    obs_id = np.arange(len(obs_img))
+    use = ~np.isin(i_s, [S_IDX[s] for s in a.drop_streams])[obs_img]
+    if a.time_range:
+        lo, hi = np.quantile(i_t, [0, 1])
+        f = (i_t - lo) / (hi - lo)
+        use &= ((f >= a.time_range[0]) & (f <= a.time_range[1]))[obs_img]
+    obs_img, obs_uv, obs_pt, obs_id = obs_img[use], obs_uv[use], obs_pt[use], obs_id[use]
+    i_held = np.array([n in held for n in names])
+    ho = i_held[obs_img]
+    h_img, h_uv, h_pt, h_id = obs_img[ho], obs_uv[ho], obs_pt[ho], obs_id[ho]
+    obs_img, obs_uv, obs_pt = obs_img[~ho], obs_uv[~ho], obs_pt[~ho]
     n_pts0 = len(tr["points"])
     cnt = np.bincount(obs_pt, minlength=n_pts0)
     has_g = np.zeros(n_pts0, bool)
@@ -597,9 +641,11 @@ def main():
     def T(x, dt=DT):
         return torch.tensor(x, dtype=dt, device=DEV)
 
-    ob = dict(t=T(i_t[obs_img]), s=T(i_s[obs_img], torch.long), uv=T(obs_uv),
-              fx=T(i_K[obs_img, 0, 0]), fy=T(i_K[obs_img, 1, 1]), cx=T(i_K[obs_img, 0, 2]), cy=T(i_K[obs_img, 1, 2]),
-              H=T(i_H[obs_img]))
+    def make_ob(oi, uv):
+        return dict(t=T(i_t[oi]), s=T(i_s[oi], torch.long), uv=T(uv),
+                    fx=T(i_K[oi, 0, 0]), fy=T(i_K[oi, 1, 1]), cx=T(i_K[oi, 0, 2]), cy=T(i_K[oi, 1, 2]), H=T(i_H[oi]))
+
+    ob = make_ob(obs_img, obs_uv)
     pt = T(obs_pt, torch.long)
     img_of_obs = obs_img
 
@@ -651,6 +697,19 @@ def main():
         log(f"[ba]   residuals: {fmt_stats(stats(e, obr['s']))}  ({time.time() - t0:.0f} s)")
 
     st1 = stats(e, obr["s"])
+    st_h = None
+    if held:
+        alive = np.zeros(len(keep_pts), bool)
+        alive[pts_used2.cpu().numpy()] = True
+        hp = remap[h_pt]
+        mh = (hp >= 0) & alive[np.maximum(hp, 0)]
+        obh = make_ob(h_img[mh], h_uv[mh])
+        with torch.no_grad():
+            eh = Problem(model, obh, X, T(hp[mh], torch.long), a.init_gopro_offset_ms, a.huber_px).residuals(th, X).norm(dim=-1)
+        st_h = stats(eh, obh["s"])
+        log(f"[ba] held-out reprojection ({int(i_held.sum())} images, predicted poses): {fmt_stats(st_h)}")
+        np.savez_compressed(a.out / "holdout_obs.npz", obs_id=h_id[mh], image=h_img[mh], err=eh.cpu().numpy(),
+                            image_names=np.array(names))
     # uncertainty of the clock / extrinsic parameters (from the last linearisation, Schur on points)
     L = prob.linearize(th, Xr)
     try:
@@ -715,8 +774,20 @@ def main():
                                  median_rot_deg=math.degrees(float(kn[:, :3].norm(dim=-1).median())),
                                  max_trans_mm=1000 * float(kn[:, 3:].norm(dim=-1).max()),
                                  median_trans_mm=1000 * float(kn[:, 3:].norm(dim=-1).median())),
-        reprojection_initial=st0, reprojection_final=st1,
+        reprojection_initial=st0, reprojection_final=st1, reprojection_holdout=st_h,
+        frame_times=str(a.frame_times) if a.frame_times else None, holdout=str(a.holdout) if a.holdout else None,
+        dropped_streams=a.drop_streams,
+        quest_readout_ms=float(th[model.o_q]), quest_readout_sd_ms=float(sd[model.o_q]),
+        quest_lens={k: th[model.o_q + 1 + 3 * i:model.o_q + 4 + 3 * i].tolist() for i, k in enumerate(("left", "right"))},
+        quest_lens_sd={k: sd[model.o_q + 1 + 3 * i:model.o_q + 4 + 3 * i].tolist() for i, k in enumerate(("left", "right"))},
     )
+    # refined Quest-left trajectory at every headset sample (tracking + correction), e.g. to pose depth maps
+    with torch.no_grad():
+        tt = model.tr_t[(model.tr_t > t_lo) & (model.tr_t < t_hi)]
+        th_l = th.clone()
+        th_l[model.o_d] = 0
+        dense = model.poses(th_l, tt, torch.zeros(len(tt), dtype=torch.long, device=DEV)).cpu().numpy()
+    np.savez_compressed(a.out / "traj_refined.npz", t_ms=tt.cpu().numpy(), c2w_left=dense)
     (a.out / "ba_result.json").write_text(json.dumps(res, indent=2))
     log(f"[ba] offsets ms: L {res['time_offsets_ms']['left']:+.2f}±{res['time_offsets_sd_ms']['left']:.2f}  "
         f"R {res['time_offsets_ms']['right']:+.2f}±{res['time_offsets_sd_ms']['right']:.2f}  "
@@ -727,6 +798,9 @@ def main():
         f"tracking correction median {res['tracking_correction']['median_rot_deg']:.3f} deg / "
         f"{res['tracking_correction']['median_trans_mm']:.1f} mm, max {res['tracking_correction']['max_rot_deg']:.3f} deg / "
         f"{res['tracking_correction']['max_trans_mm']:.1f} mm")
+
+    if a.no_dataset:
+        return
 
     # refined RaDe-GS dataset for every image of the source dataset
     ds = a.out / "dataset"

@@ -28,6 +28,7 @@ if __name__ == "__main__":
     ap.add_argument("--eq11", choices=["rotated", "literal"], default="rotated", help="relative-pose averaging (GUESS: rotated)")
     ap.add_argument("--epi", choices=["aspect", "literal"], default="aspect", help="epipolar feature units (GUESS: aspect)")
     ap.add_argument("--loss-reduce", choices=["mean", "sum"], default="mean", help="over the 24 supervised iterations; Eq. 17 sums")
+    ap.add_argument("--name", default=None, help="wandb run name (default: the output folder name, e.g. co3d_10000_eq11literal)")
     ap.add_argument("--splits", default="test_w35,test", help="test sets scored after training")
     ap.add_argument("--out", type=Path, default=None, help="default: data/deepba_runs/co3d_<steps> plus the non-default options, e.g. co3d_10000_eq11literal")
     ap.add_argument("--eval-only", action="store_true")
@@ -41,7 +42,7 @@ if __name__ == "__main__":
     print("python:", PY, "\noutput:", out, flush=True)
     try:
         if not a.eval_only:
-            subprocess.run([PY, "train.py", "--steps", str(a.steps), "--batch", str(a.batch), "--anneal", a.anneal, "--warmup", str(a.warmup), "--noise", str(a.noise), "--eq11", a.eq11, "--epi", a.epi, "--loss-reduce", a.loss_reduce, "--resume", "--out", str(out), "--wandb", a.wandb, "--compile" if a.compile else "--no-compile"], cwd=HERE, check=True)
+            subprocess.run([PY, "train.py", "--steps", str(a.steps), "--batch", str(a.batch), "--anneal", a.anneal, "--warmup", str(a.warmup), "--noise", str(a.noise), "--eq11", a.eq11, "--epi", a.epi, "--loss-reduce", a.loss_reduce, *(["--name", a.name] if a.name else []), "--resume", "--out", str(out), "--wandb", a.wandb, "--compile" if a.compile else "--no-compile"], cwd=HERE, check=True)
         notes = {"test_w35": "35 % window: compare this one with the paper", "test": "whole video: harder than the paper's setting"}
         for split, note in ((s, notes.get(s, "")) for s in a.splits.split(",") if s):
             print(f"\n=== {split} ({note})", flush=True)

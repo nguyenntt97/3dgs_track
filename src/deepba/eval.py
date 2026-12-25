@@ -49,5 +49,5 @@ if __name__ == "__main__":
     print("| | " + " | ".join(keys) + " |\n|---|---|---|---|")
     for k, v in {**mean, **PAPER}.items():
         print(f"| {k} | " + " | ".join(f"{x:.1f}" for x in v) + " |")
-    wb = Logger(a.ckpt.parent, mode=a.wandb); wb.table(a.split, {**mean, **PAPER}, keys, mean); wb.finish()
+    wb = Logger(a.ckpt.parent, mode=a.wandb, name=c["args"].get("name")); wb.table(a.split, {**mean, **PAPER}, keys, mean); wb.finish()
     json.dump(dict(mean=mean, scenes={n: {k: v[i] for k, v in rows.items()} for i, n in enumerate(names)}), open(a.ckpt.parent / f"eval_{a.split}.json", "w"), indent=1)
