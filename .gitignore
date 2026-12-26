@@ -45,3 +45,6 @@ ba_log.txt
 *~
 .DS_Store
 Thumbs.db
+
+# Claude Code instructions (local only)
+CLAUDE.md
