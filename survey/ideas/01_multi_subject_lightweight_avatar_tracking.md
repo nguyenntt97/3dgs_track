@@ -53,7 +53,7 @@ Each subject $i \in \{1, \dots, N\}$ is represented as a **stateful canonical 3D
 | **Amodal Canonical & Descriptor Grounding** | Async (5–10 Hz) canonical re-anchoring after *self*-occlusion, without a test-time rig. Not for inter-subject occlusion. | *Dense4D* (code pending) or `third_party/CEFFYL` retrained on humans |
 | **Lightweight Correction** | Sparse 3D query/control-node residual $(\Delta\mathbf{x}, \Delta\mathbf{q})$ + confidence-gated SH/opacity update | *D4RT* (query decoding), *GGPT* (3D residual), *ReMemSplat* / *VACC* (memory/confidence gating) |
 | **Joint Multi-Subject Render** | Single-pass multi-view rasterization + visibility mask for occlusion-safe feature sampling | `third_party/RaDe-GS` |
-| **Training / Eval Data** | Multi-view clothed humans + SMPL-X + masks (can composite/augment multi-subject or eval on *ActorsHQ* / *Panoptic*) | `MVHumanNet++` ([mvhumannet_dataloader.ipynb](../../experiments/mvhumannet/mvhumannet_dataloader.ipynb)) |
+| **Training / Eval Data** | Multi-view clothed humans + SMPL-X + masks (can composite/augment multi-subject or eval on *ActorsHQ* / *Panoptic*) | `MVHumanNet++` ([mvhumannet_dataloader.ipynb](../../experiments/human_avatar/studies/mvhumannet/mvhumannet_dataloader.ipynb)) |
 
 ---
 

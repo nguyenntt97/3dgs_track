@@ -31,5 +31,5 @@ Methods that use a body model (SMPL, SMPL-X, MHR) or a canonical human surface, 
 ## In This Repo
 
 - [src/option1/](../../src/option1/), [src/train_option1.py](../../src/train_option1.py), [src/infer_option1.py](../../src/infer_option1.py): Option 1
-- [src/download_mvhumannet.py](../../src/download_mvhumannet.py), [datasets/MVHumanNet++.txt](./datasets/MVHumanNet++.txt), [dataloader notebook](../../experiments/mvhumannet/mvhumannet_dataloader.ipynb): MVHumanNet++
+- [src/download_mvhumannet.py](../../src/download_mvhumannet.py), [datasets/MVHumanNet++.txt](./datasets/MVHumanNet++.txt), [dataloader notebook](../../experiments/human_avatar/studies/mvhumannet/mvhumannet_dataloader.ipynb): MVHumanNet++
 - [Idea 01](../ideas/01_multi_subject_lightweight_avatar_tracking.md): several people at once, with lightweight avatar correction

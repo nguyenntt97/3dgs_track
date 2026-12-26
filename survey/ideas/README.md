@@ -44,6 +44,6 @@
 3. **Option 3 (Track-First Decoupled):** Multi-view *D4RT* sparse anchors (200+ FPS) + *AnySplat* $t=0$ init + k-NN skinning & lightweight attribute refiner.
 
 ### Current Workspace Building Blocks
-* **Data & Dataloader:** [src/download_mvhumannet.py](../../src/download_mvhumannet.py), [experiments/mvhumannet/mvhumannet_dataloader.ipynb](../../experiments/mvhumannet/mvhumannet_dataloader.ipynb) (`MVHumanNet++`).
+* **Data & Dataloader:** [src/download_mvhumannet.py](../../src/download_mvhumannet.py), [experiments/human_avatar/studies/mvhumannet/mvhumannet_dataloader.ipynb](../../experiments/human_avatar/studies/mvhumannet/mvhumannet_dataloader.ipynb) (`MVHumanNet++`).
 * **Geometry & BA:** [src/frontend_vggt.py](../../src/frontend_vggt.py), [src/ba_sync.py](../../src/ba_sync.py), and [src/deepba/](../../src/deepba/) (`DeepBA` reproduction & improvements).
 * **Third-Party:** `vggt`, `vggt_omega`, `ggpt`, `sam-3d-body`, `RaDe-GS`, `CEFFYL` in [third_party/](../../third_party/).
