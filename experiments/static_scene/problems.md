@@ -32,3 +32,9 @@
 - **What is missing:** a simulator needs a surface to collide with, a checked metric scale, and separate objects. We only score images and relative depth.
 - **Evidence:** none. No study has tested this.
 - **Target:** to be agreed with the user: which simulator, which task, and what error is acceptable.
+
+## S-P6. The room may look wrong from robot height · proposed
+
+- **What may fail:** a quadruped's camera sits at about 0.43 m. Undersides and low sides of furniture may be missing, and floaters may show.
+- **Evidence:** indirect. The recording cameras were 1.17 to 1.67 m above the floor. No render from 0.43 m has been made yet.
+- **Target:** to be confirmed: at least 90% of pixels at 0.43 m were seen in the recording and look close to a 1.5 m control.
