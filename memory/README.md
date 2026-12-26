@@ -8,6 +8,7 @@ to AI agents, in both lines of work.
 | [structure.md](structure.md) | Where things go, names, and how a problem becomes a study |
 | [evaluation.md](evaluation.md) | What makes a comparison fair, and when a change is adopted |
 | [compute_and_data.md](compute_and_data.md) | GPU, disk, environments, git, and what needs the user's approval |
+| [issues.md](issues.md) | Types and titles for GitHub issues |
 
 ## Changing the rules
 

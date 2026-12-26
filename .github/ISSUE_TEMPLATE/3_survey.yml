@@ -1,0 +1,30 @@
+name: "Survey"
+description: "Reading papers, code or datasets, without running experiments"
+title: "[Survey] "
+labels: ["Survey"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: "Question the reading answers"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "What to read, and what to leave out"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps"
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: "Done when"
+    validations:
+      required: true

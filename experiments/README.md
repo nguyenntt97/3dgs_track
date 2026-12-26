@@ -26,7 +26,7 @@ data/<study>/                datasets, models, predictions  (not in git)
 
 **Before you start**
 
-1. Read the [rules](../memory/README.md): all three files.
+1. Read the [rules](../memory/README.md): all the files it lists.
 2. Read the README of the track you work in, then its `problems.md` and `ideas.md`.
 3. If a study exists for the task, read its `PLAN.md` and `README.md`, and continue there. Do not start a second one.
 

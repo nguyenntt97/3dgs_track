@@ -1,0 +1,37 @@
+name: "RnD"
+description: "An experiment, prototype or method whose result is not known yet"
+title: "[RnD] "
+labels: ["RnD"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem ID and evidence"
+      description: "For example S-P5, and what was observed."
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "Question or goal"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps"
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "What result would prove the idea wrong?"
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: "Done when"
+    validations:
+      required: true

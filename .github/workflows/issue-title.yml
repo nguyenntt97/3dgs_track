@@ -1,0 +1,38 @@
+name: issue-title
+# Rules: memory/issues.md
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  issues: write
+concurrency: issue-title-${{ github.event.issue.number }}
+jobs:
+  check:
+    # Issues from before the rule keep their titles.
+    if: github.event.issue.number > 2
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, '|') }}
+        run: |
+          has() { [[ "|$LABELS|" == *"|$1|"* ]]; }
+          type=""
+          if [[ "$TITLE" =~ ^\[(RnD|Infra|Survey|Bug\ fix)\]\ [^[:space:]] ]] && (( ${#TITLE} <= 90 )) && [[ "$TITLE" != *. ]]; then
+            type="${BASH_REMATCH[1]}"
+          fi
+          if [[ -z "$type" ]]; then
+            if ! has needs-rename; then
+              gh issue edit "$NUMBER" --add-label needs-rename
+              gh issue comment "$NUMBER" --body 'Please rename this issue to `[Type] Title`, where the type is `RnD`, `Infra`, `Survey` or `Bug fix`. Use at most 90 characters and no full stop at the end. See `memory/issues.md`.'
+            fi
+            echo "::error::The title does not follow memory/issues.md"
+            exit 1
+          fi
+          has "$type" || gh issue edit "$NUMBER" --add-label "$type"
+          for old in RnD Infra Survey "Bug fix" needs-rename; do
+            if [[ "$old" != "$type" ]] && has "$old"; then gh issue edit "$NUMBER" --remove-label "$old"; fi
+          done

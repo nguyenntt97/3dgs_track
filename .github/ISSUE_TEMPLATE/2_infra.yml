@@ -1,0 +1,25 @@
+name: "Infra"
+description: "Tools, environments, data pipelines, repository setup"
+title: "[Infra] "
+labels: ["Infra"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: "Goal"
+      description: "What is missing or slow today."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps"
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: "Done when"
+    validations:
+      required: true

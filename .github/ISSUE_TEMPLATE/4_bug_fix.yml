@@ -1,0 +1,31 @@
+name: "Bug fix"
+description: "Something that worked, or should work, and does not"
+title: "[Bug fix] "
+labels: ["Bug fix"]
+body:
+  - type: textarea
+    id: fails
+    attributes:
+      label: "What fails, and what should happen"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "How to reproduce it"
+      description: "Command, commit and data."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps"
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: "Done when"
+    validations:
+      required: true
