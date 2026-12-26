@@ -1,0 +1,16 @@
+# Ideas: static scene
+
+| ID | Idea | Problem | Status | Cheapest test | Study |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| S-I1 | Give repeated GoPro frames their real capture time | S-P1 | adopted | – | preprocessing_benchmark, V1 |
+| S-I2 | Start the solver from the gyro offset | S-P1 | adopted | – | preprocessing_benchmark, V2. Not yet the default in code |
+| S-I3 | Pick sharper GoPro frames or drop blurred ones | S-P3 | rejected | No better than dropping as many at random | preprocessing_benchmark, V3 and V5 |
+| S-I4 | Model the Quest rolling shutter | S-P2 | testing | Three seeds against Q | quest_refinement, R |
+| S-I5 | Solve a free pose for every training image | S-P2 | testing | Three seeds against Q | quest_refinement, F |
+| S-I6 | Start from DMap's dense poses and points | S-P2 | testing | Three seeds against Q | quest_refinement, D |
+| S-I7 | Match GoPro colors to the Quest before training | S-P3 | open | One data copy, three trainings, about 50 minutes. **Not approved** | – |
+| S-I8 | Mask screens and glass in training | S-P4 | open | Score only the masked and neighbouring areas | – |
+| S-I9 | Extract a mesh and check its size against known lengths | S-P5 | open | Measure a few objects in the room by hand and compare | – |
+
+**Suggested order:** finish S-I4 to S-I6, since their inputs are ready. Then S-I7, because it tests the leading open explanation for S-P3.
+S-I9 can start as soon as the target of S-P5 is agreed.

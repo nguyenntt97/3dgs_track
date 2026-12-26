@@ -44,4 +44,4 @@ Methods that recover cameras, geometry, Gaussians or tracks for any content, wit
 - [src/quest_to_radegs.py](../../src/quest_to_radegs.py), [src/filter_blur.py](../../src/filter_blur.py), [src/eval_alignment.py](../../src/eval_alignment.py): Quest + GoPro preprocessing and its image-based check
 - [src/frontend_vggt.py](../../src/frontend_vggt.py), [src/ba_sync.py](../../src/ba_sync.py): VGGT front end and bundle adjustment for the Quest + GoPro rig
 - [src/deepba/](../../src/deepba/): DeepBA reproduction
-- [experiments/dmap_vs_ggpt/](../../experiments/dmap_vs_ggpt/README.md): DMap and GGPT on the same scenes with one scorer
+- [experiments/static_scene/studies/dmap_vs_ggpt/](../../experiments/static_scene/studies/dmap_vs_ggpt/README.md): DMap and GGPT on the same scenes with one scorer

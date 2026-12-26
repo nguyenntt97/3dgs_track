@@ -1,0 +1,24 @@
+# Static scene reconstruction
+
+**Goal:** turn a recording of a static place, made with a headset and other cameras, into 3D Gaussians accurate enough for physical AI simulation.
+
+[Problems](problems.md) | [Ideas](ideas.md) | [Survey](../../survey/scene_recon/README.md) | [Rules](../../memory/README.md)
+
+## Studies
+
+| Study | Problem | Status | Result so far |
+| :--- | :--- | :--- | :--- |
+| [preprocessing_benchmark](studies/preprocessing_benchmark/README.md) ([plan](studies/preprocessing_benchmark/PLAN.md)) | S-P1, S-P3 | done, except V4 and V6 | Fixing repeated GoPro frames adds 0.7 dB on held-out GoPro views: adopted. Blur filtering: not adopted |
+| [quest_refinement](studies/quest_refinement/README.md) | S-P2 | paused | Poses and points for all variants are ready. Only Q, seed 0 is scored; training of R, seed 0 stopped before it finished |
+| [dmap_vs_ggpt](studies/dmap_vs_ggpt/README.md) | S-P2 | paused after the pilot | 33 of 299 sequences. DMap is ahead in most groups; GGPT is ahead on people (4D-DRESS) |
+
+## Shared code
+
+- [src/preprocess/](../../src/preprocess/): audit, gyro sync, frame selection
+- [src/ba_sync.py](../../src/ba_sync.py), [src/quest_to_radegs.py](../../src/quest_to_radegs.py): bundle adjustment and dataset build
+- [src/deepba/](../../src/deepba/): DeepBA reproduction
+
+## Data
+
+One recording so far: `data/input/oic_5f_ais` seq1, 188 s, Quest 3 and a head-mounted GoPro ([measured facts](../../survey/scene_recon/00_preprocessing_and_sensor_sync/oic_5f_ais.md)).
+Nothing here is shown to carry over to other scenes yet.
