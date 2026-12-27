@@ -1,0 +1,4 @@
+apartment test_low {'seen': 0.9448, 'steep': 0.0341, 'never': 0.0197, 'mesh hole': 0.0014}
+apartment test_high {'seen': 0.9848, 'steep': 0.0107, 'never': 0.0004, 'mesh hole': 0.0041}
+kitchen test_low {'seen': 0.96, 'steep': 0.0209, 'never': 0.0182, 'mesh hole': 0.0009}
+kitchen test_high {'seen': 0.9923, 'steep': 0.0067, 'never': 0.0001, 'mesh hole': 0.0009}

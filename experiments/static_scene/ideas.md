@@ -12,8 +12,9 @@
 | S-I8 | Mask screens and glass in training | S-P4 | open | Score only the masked and neighbouring areas | – |
 | S-I9 | Extract a mesh and check its size against known lengths | S-P5 | open | Measure a few objects in the room by hand and compare | – |
 | S-I10 | Add a short recording at robot height | S-P6 | open | 20 to 30 low photos: register them, then score the current model on them | – |
-| S-I11 | Clean the model, or repair low renders with a diffusion model and train on them | S-P6 | testing | Repair about 20 low renders and compare with held-out low photos | robot_height_views, pilot done |
+| S-I11 | Clean the model, or repair low renders with a diffusion model and train on them | S-P6 | testing | Difix on renders: no PSNR gain, invents surfaces, not adopted. Difix3D: one room only, undecided. Cleaning the model is now S-I13 | robot_height_views |
 | S-I12 | Segment furniture and replace it with complete 3D assets | S-P6 | open | Count how many never-seen pixels lie on a few movable objects | – |
+| S-I13 | Remove stray Gaussians or correct their depth, then add low photos | S-P6 | open | Pilot in office1b: does the share of low pixels with the model in front shrink, and does it beat low photos alone? **Not approved** (issue #5) | – |
 
 **Suggested order:** finish S-I4 to S-I6, since their inputs are ready. Then S-I7, because it tests the leading open explanation for S-P3.
 S-I9 can start as soon as the target of S-P5 is agreed.

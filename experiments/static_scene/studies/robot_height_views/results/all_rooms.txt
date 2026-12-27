@@ -1,0 +1,60 @@
+
+office_view2 test_low, seeds [0, 1, 2]
+  base       | psnr 21.939 gain +0.113 [+0.072,+0.164] seed range 0.034 | ssim 0.784 gain +0.000 [-0.001,+0.001] seed range 0.000 | lpips 0.416 gain -0.005 [-0.007,-0.004] seed range 0.002
+  cont       | psnr 21.826 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.784 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.411 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 21.918 gain +0.092 [+0.054,+0.133] seed range 0.057 | ssim 0.786 gain +0.002 [+0.001,+0.003] seed range 0.001 | lpips 0.409 gain +0.002 [+0.001,+0.003] seed range 0.001
+  low30      | psnr 23.846 gain +2.020 [+1.382,+2.747] seed range 0.150 | ssim 0.809 gain +0.026 [+0.018,+0.033] seed range 0.000 | lpips 0.390 gain +0.021 [+0.016,+0.027] seed range 0.002
+  difixpost  | psnr 21.743 gain -0.083 [-0.385,+0.197] seed range 0.102 | ssim 0.753 gain -0.031 [-0.041,-0.023] seed range 0.001 | lpips 0.329 gain +0.082 [+0.071,+0.094] seed range 0.001
+
+office1b test_low, seeds [0, 1]
+  base       | psnr 24.189 gain +0.057 [+0.005,+0.121] seed range 0.019 | ssim 0.859 gain +0.000 [+0.000,+0.001] seed range 0.001 | lpips 0.468 gain -0.001 [-0.002,-0.001] seed range 0.001
+  cont       | psnr 24.132 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.858 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.467 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 24.204 gain +0.071 [+0.029,+0.109] seed range 0.012 | ssim 0.859 gain +0.001 [+0.000,+0.001] seed range 0.000 | lpips 0.466 gain +0.001 [-0.000,+0.001] seed range 0.002
+  low30      | psnr 25.488 gain +1.355 [+0.785,+1.978] seed range 0.159 | ssim 0.868 gain +0.010 [+0.006,+0.014] seed range 0.000 | lpips 0.455 gain +0.012 [+0.008,+0.017] seed range 0.002
+  difixpost  | psnr 24.797 gain +0.665 [+0.362,+0.933] seed range 0.025 | ssim 0.849 gain -0.009 [-0.013,-0.006] seed range 0.001 | lpips 0.360 gain +0.106 [+0.099,+0.114] seed range 0.001
+
+apartment test_low, seeds [0, 1]
+  base       | psnr 26.409 gain +0.018 [-0.043,+0.082] seed range 0.015 | ssim 0.854 gain -0.001 [-0.002,-0.000] seed range 0.001 | lpips 0.390 gain -0.009 [-0.011,-0.007] seed range 0.002
+  cont       | psnr 26.391 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.855 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.381 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 26.383 gain -0.007 [-0.042,+0.026] seed range 0.011 | ssim 0.855 gain -0.001 [-0.001,-0.000] seed range 0.000 | lpips 0.381 gain -0.000 [-0.001,+0.000] seed range 0.000
+  low30      | psnr 27.303 gain +0.912 [+0.689,+1.160] seed range 0.035 | ssim 0.867 gain +0.012 [+0.009,+0.015] seed range 0.000 | lpips 0.370 gain +0.011 [+0.009,+0.013] seed range 0.000
+  difixpost  | psnr 26.148 gain -0.243 [-0.535,+0.053] seed range 0.001 | ssim 0.828 gain -0.027 [-0.032,-0.022] seed range 0.000 | lpips 0.314 gain +0.067 [+0.056,+0.078] seed range 0.001
+
+kitchen test_low, seeds [0, 1]
+  base       | psnr 26.044 gain -0.054 [-0.097,-0.012] seed range 0.034 | ssim 0.879 gain +0.000 [-0.000,+0.001] seed range 0.001 | lpips 0.384 gain -0.003 [-0.004,-0.003] seed range 0.001
+  cont       | psnr 26.098 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.879 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.380 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 26.103 gain +0.004 [-0.020,+0.029] seed range 0.034 | ssim 0.878 gain -0.000 [-0.001,+0.000] seed range 0.001 | lpips 0.381 gain -0.000 [-0.001,-0.000] seed range 0.000
+  low30      | psnr 27.293 gain +1.195 [+1.014,+1.393] seed range 0.048 | ssim 0.890 gain +0.011 [+0.010,+0.013] seed range 0.000 | lpips 0.370 gain +0.011 [+0.009,+0.012] seed range 0.001
+  difixpost  | psnr 25.561 gain -0.538 [-0.684,-0.385] seed range 0.055 | ssim 0.851 gain -0.028 [-0.031,-0.025] seed range 0.001 | lpips 0.321 gain +0.059 [+0.055,+0.063] seed range 0.001
+
+mean gain over the four rooms, test_low: {'base psnr': 0.034, 'base ssim': -0.0, 'base lpips': -0.005, 'high30 psnr': 0.04, 'high30 ssim': 0.0, 'high30 lpips': 0.0, 'low30 psnr': 1.371, 'low30 ssim': 0.015, 'low30 lpips': 0.014, 'difixpost psnr': -0.05, 'difixpost ssim': -0.024, 'difixpost lpips': 0.078}
+
+office_view2 test_high, seeds [0, 1, 2]
+  base       | psnr 28.539 gain -0.043 [-0.086,+0.005] seed range 0.092 | ssim 0.915 gain -0.002 [-0.002,-0.002] seed range 0.000 | lpips 0.283 gain -0.007 [-0.008,-0.006] seed range 0.002
+  cont       | psnr 28.582 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.917 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.276 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 28.631 gain +0.049 [-0.011,+0.130] seed range 0.153 | ssim 0.918 gain +0.001 [+0.000,+0.001] seed range 0.000 | lpips 0.275 gain +0.001 [+0.000,+0.002] seed range 0.001
+  low30      | psnr 28.577 gain -0.005 [-0.075,+0.060] seed range 0.117 | ssim 0.918 gain +0.000 [+0.000,+0.001] seed range 0.000 | lpips 0.276 gain +0.000 [-0.000,+0.001] seed range 0.001
+  difixpost  | psnr 28.757 gain +0.176 [-0.262,+0.583] seed range 0.121 | ssim 0.887 gain -0.031 [-0.037,-0.025] seed range 0.001 | lpips 0.193 gain +0.083 [+0.071,+0.095] seed range 0.001
+
+office1b test_high, seeds [0, 1]
+  base       | psnr 31.134 gain +0.128 [+0.048,+0.200] seed range 0.016 | ssim 0.948 gain -0.000 [-0.000,+0.000] seed range 0.000 | lpips 0.348 gain -0.004 [-0.006,-0.002] seed range 0.001
+  cont       | psnr 31.006 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.948 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.344 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 31.132 gain +0.126 [+0.056,+0.223] seed range 0.183 | ssim 0.948 gain +0.001 [+0.000,+0.001] seed range 0.000 | lpips 0.343 gain +0.001 [-0.000,+0.002] seed range 0.002
+  low30      | psnr 31.030 gain +0.024 [-0.018,+0.064] seed range 0.106 | ssim 0.948 gain -0.000 [-0.000,+0.000] seed range 0.000 | lpips 0.345 gain -0.001 [-0.001,+0.000] seed range 0.001
+  difixpost  | psnr 31.718 gain +0.712 [+0.480,+0.966] seed range 0.037 | ssim 0.934 gain -0.014 [-0.015,-0.012] seed range 0.000 | lpips 0.238 gain +0.106 [+0.097,+0.115] seed range 0.000
+
+apartment test_high, seeds [0, 1]
+  base       | psnr 31.783 gain -0.039 [-0.095,+0.020] seed range 0.005 | ssim 0.942 gain -0.002 [-0.003,-0.002] seed range 0.001 | lpips 0.281 gain -0.011 [-0.013,-0.009] seed range 0.001
+  cont       | psnr 31.822 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.944 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.270 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 31.817 gain -0.004 [-0.049,+0.042] seed range 0.056 | ssim 0.944 gain +0.000 [-0.000,+0.001] seed range 0.000 | lpips 0.269 gain +0.001 [+0.000,+0.001] seed range 0.000
+  low30      | psnr 31.825 gain +0.003 [-0.040,+0.051] seed range 0.104 | ssim 0.944 gain -0.000 [-0.000,+0.000] seed range 0.000 | lpips 0.270 gain -0.000 [-0.001,+0.000] seed range 0.000
+  difixpost  | psnr 31.451 gain -0.371 [-0.646,-0.077] seed range 0.031 | ssim 0.918 gain -0.026 [-0.029,-0.023] seed range 0.000 | lpips 0.190 gain +0.080 [+0.073,+0.088] seed range 0.003
+
+kitchen test_high, seeds [0, 1]
+  base       | psnr 31.854 gain -0.119 [-0.148,-0.090] seed range 0.003 | ssim 0.938 gain -0.002 [-0.002,-0.002] seed range 0.000 | lpips 0.229 gain -0.008 [-0.008,-0.007] seed range 0.000
+  cont       | psnr 31.973 gain +0.000 [+0.000,+0.000] seed range 0.000 | ssim 0.940 gain +0.000 [+0.000,+0.000] seed range 0.000 | lpips 0.222 gain +0.000 [+0.000,+0.000] seed range 0.000
+  high30     | psnr 31.971 gain -0.002 [-0.031,+0.025] seed range 0.006 | ssim 0.940 gain +0.000 [-0.000,+0.000] seed range 0.000 | lpips 0.222 gain -0.000 [-0.000,+0.000] seed range 0.000
+  low30      | psnr 31.935 gain -0.038 [-0.069,-0.010] seed range 0.046 | ssim 0.940 gain -0.000 [-0.001,-0.000] seed range 0.000 | lpips 0.223 gain -0.001 [-0.001,-0.001] seed range 0.000
+  difixpost  | psnr 30.987 gain -0.986 [-1.126,-0.849] seed range 0.012 | ssim 0.914 gain -0.026 [-0.028,-0.025] seed range 0.000 | lpips 0.173 gain +0.049 [+0.046,+0.052] seed range 0.000
+
+mean gain over the four rooms, test_high: {'base psnr': -0.018, 'base ssim': -0.002, 'base lpips': -0.008, 'high30 psnr': 0.042, 'high30 ssim': 0.0, 'high30 lpips': 0.001, 'low30 psnr': -0.004, 'low30 ssim': -0.0, 'low30 lpips': -0.0, 'difixpost psnr': -0.117, 'difixpost ssim': -0.024, 'difixpost lpips': 0.079}
