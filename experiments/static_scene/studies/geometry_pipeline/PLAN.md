@@ -55,6 +55,7 @@ $DMAP $G/trial_dmap.py office1b 48
 - **Primary, geometry:** `off5`, the share of pixels in held-out **low** views whose depth is more than 5 cm from the mesh.
 - **Primary, navigation:** `iou`, how well the free floor of the Splat-Nav map agrees with the mesh map.
 - **Adopt** if one of the two improves by more than twice the seed spread, with the 95% interval above zero and no room worse, and the other does not get worse by more than twice the spread.
+- **Changed on 2026-12-28 after the first C2 run (office1b, one seed):** `iou` and `missing` now count only obstacle cells that touch the free floor. The first version went 30 cm deep and counted unreachable cells behind walls, which C2 rightly leaves empty. The old numbers stay in the tables as `iou30` and `missing30`.
 - **Guards:** PSNR and LPIPS, low and high, not worse by more than twice the spread.
 - **Also reported:** pixels in front of the surface, median depth error, floor height and spread, agreement between views, phantom and missing obstacles, routes found, routes through obstacles, wall distance error.
 - **Early stop:** every candidate first runs with seed 0 in all four rooms. If the mean of both primary metrics is no better than the reference, it is rejected there. Otherwise seeds 1 and 2 follow.

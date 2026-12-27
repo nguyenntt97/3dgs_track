@@ -16,7 +16,7 @@ from common import OUT, ROOMS
 ref, cand = sys.argv[1:3]
 S = OUT / "scores"
 BETTER = dict(off5=-1, front=-1, depth_cm=-1, floor_abs=-1, floor_sd=-1, disagree=-1, psnr=1, lpips=-1)
-NAV = dict(iou=1, phantom=-1, missing=-1, routed=1, crossing=-1, wall_cm=-1)
+NAV = dict(iou=1, phantom=-1, missing=-1, routed=1, crossing=-1, wall_cm=-1, iou30=1, missing30=-1)
 rows = lambda r, v, s: list(csv.DictReader(open(S / f"{r}_{v}_s{s}.csv")))  # noqa: E731
 have = {r: [s for s in range(3) if all((S / f"{r}_{v}_s{s}.json").exists() for v in (ref, cand))] for r in ROOMS}
 have = {r: s for r, s in have.items() if s}

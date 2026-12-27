@@ -8,8 +8,9 @@ Same held-out views, mesh and settings for every candidate. Places where the mes
   disagree  share of surface seen by two views where the two depths put it more than 5 cm apart
   psnr, ssim, lpips after a colour fit
 and <room>_<name>.json with the floor map:
-  iou       free floor shared with the mesh map / free floor in either one (primary)
-  phantom   free floor the model blocks                  missing    real obstacles next to the floor that the model leaves open
+  iou       free floor shared with the mesh map / free floor in either one, counting obstacle cells that touch the free floor (primary)
+  phantom   free floor the model blocks                  missing    obstacle cells touching the free floor that the model leaves open
+  iou30, missing30   the first version, with obstacle cells up to 30 cm from the free floor. It also counted cells behind walls
   routed    share of 200 start and goal pairs with a route       crossing   share of those routes that pass through a real obstacle
   wall_cm   mean error of the distance to the nearest obstacle
 A model made by another renderer can bring its own depth: NAME=PLY@DEPTH_DIR with <view>.npy (z depth, full size) and <view>.png (render).
@@ -25,6 +26,7 @@ import lpips
 import numpy as np
 import torch
 from PIL import Image
+from scipy import ndimage as ndi
 
 from common import DATA, OUT, RH, load, nvs, photo, views
 from splat_map import CELL, Grid, clearance, fill, flatten, routes
@@ -46,17 +48,30 @@ def lift(v, z):
     return c[:3, 3] + np.stack([(px + 0.5 - v["w"] / 2) / v["fx"] * z, (py + 0.5 - v["h"] / 2) / v["fy"] * z, z], -1) @ c[:3, :3].T
 
 
-def nav(g):
-    grid = Grid(R["lo"], R["hi"], R["floor"])
-    s, o = g.get_scaling_n_opacity_with_3D_filter
-    b = flatten(fill(grid, g.get_xyz.detach(), g.get_rotation.detach(), s.detach(), o.detach()))
+def floor_scores(b):
     free, near, real = R["free"], R["near"], R["blocked"]
+    touch = near & (ndi.distance_transform_edt(~free) * CELL <= 0.075)
     got = routes(clearance(b) > float(R["radius"]), R["pairs"])
     have = [p for p in got if p is not None]
     d, d0 = clearance(b)[free], clearance(real)[free]
-    return dict(iou=(free & ~b).sum() / ((free | near) & (free | ~b)).sum(), phantom=b[free].mean(), missing=(~b)[near].mean(), routed=len(have) / len(got),
-                crossing=float(np.mean([real[p[:, 0], p[:, 1]].any() for p in have])) if have else 0.0, wall_cm=100 * np.abs(d - d0).mean(), gaussians=len(s)), b
+    iou = lambda n: (free & ~b).sum() / ((free | n) & (free | ~b)).sum()  # noqa: E731
+    return dict(iou=iou(touch), phantom=b[free].mean(), missing=(~b)[touch].mean(), routed=len(have) / len(got),
+                crossing=float(np.mean([real[p[:, 0], p[:, 1]].any() for p in have])) if have else 0.0, wall_cm=100 * np.abs(d - d0).mean(),
+                iou30=iou(near), missing30=(~b)[near].mean())
 
+
+def nav(g):
+    s, o = g.get_scaling_n_opacity_with_3D_filter
+    b = flatten(fill(Grid(R["lo"], R["hi"], R["floor"]), g.get_xyz.detach(), g.get_rotation.detach(), s.detach(), o.detach()))
+    return floor_scores(b) | dict(gaussians=len(s)), b
+
+
+if "--maps" in sys.argv:      # only the floor scores again, from the maps already saved:  python score_model.py ROOM --maps
+    for f in sorted((DATA / "reference").glob(f"map_{room}_*.npy")):
+        j = OUT / "scores" / f"{room}_{f.stem.split(room + '_', 1)[1]}.json"
+        if j.exists():
+            j.write_text(json.dumps(json.loads(j.read_text()) | {k: round(float(x), 5) for k, x in floor_scores(np.load(f)).items()}))
+    sys.exit()
 
 for a in sys.argv[2:]:
     name, ply = a.split("=", 1)
