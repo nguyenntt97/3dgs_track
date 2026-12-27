@@ -4,6 +4,8 @@
 1. View-dependent colour: scores the model again with fewer spherical-harmonic degrees. Degree 0 has one colour per Gaussian.
 2. Stray Gaussians: compares the model's depth with the mesh, and reports how much of the squared error lies on pixels where the model is
    clearly in front of the surface or clearly behind it (more than 5% of the distance and more than 5 cm).
+   The mesh lacks some surfaces, such as a white tabletop. Places that disputed.py of geometry_pipeline marks as mesh errors are left out, if that
+   file exists for the room.
 Both use the held-out photos, so this explains results. It must not be used to choose settings.
 """
 
@@ -21,6 +23,9 @@ mesh = o3d.t.io.read_triangle_mesh(str(DATA / "eyeful" / room / "mesh.obj"))
 sc = o3d.t.geometry.RaycastingScene()
 sc.add_triangles(o3d.core.Tensor(mesh.vertex.positions.numpy().astype(np.float32)), o3d.core.Tensor(mesh.triangle.indices.numpy().astype(np.uint32)))
 labels = np.load(DATA / "scenes" / room / "labels.npz")
+f = DATA.parent / "geometry_pipeline/reference" / f"disputed_{room}.npz"
+disputed = dict(np.load(f)) if f.exists() else None
+print("mesh errors", "left out" if disputed else "NOT left out")
 
 
 def mesh_depth(v, s=4):
@@ -45,6 +50,8 @@ for role in ("test_low", "test_high"):
             psnr[k].append(-10 * np.log10(se.mean().item()))
         z, t, se = o["median_depth"].squeeze().cpu().numpy(), mesh_depth(v), se.cpu().numpy()
         seen = (np.kron(labels[n], np.ones((4, 4), np.uint8))[: v["h"], : v["w"]] == 2) & np.isfinite(t)
+        if disputed:
+            seen &= ~np.kron(disputed[n], np.ones((4, 4), bool))[: v["h"], : v["w"]]
         tol = np.maximum(0.05, 0.05 * np.where(np.isfinite(t), t, 0))
         for k, q in dict(front=z < t - tol, behind=z > t + tol, agrees=np.abs(z - t) <= tol).items():
             err[k] += float(se[seen & q].sum())

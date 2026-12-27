@@ -22,19 +22,20 @@ Held-out low photos. Gains are over Cont (extra training only), with 95% interva
 Checked on 2026-12-27 with `diagnose.py`, seed 0 of each room. All numbers: `diagnosis.txt`. This used the held-out photos, so it explains results and must not be used to choose settings.
 
 - **Most error is on surfaces the training photos saw well:** 78 to 90% of the squared error, in every room (Base). Showing Difix only on steep and never-seen pixels would change PSNR by -0.03 to -0.08 dB.
-- **Stray Gaussians in front of surfaces carry much of it.** "In front" means more than 5 cm and more than 5% nearer than the mesh.
+- **Stray Gaussians in front of surfaces carry part of it,** much in office1b and little in kitchen. "In front" means more than 5 cm and more than 5% nearer than the mesh.
 
 | Room | Well-seen low pixels with the model in front | Their share of the well-seen error, Base | Same pixels after Low30 | Share of error after Low30 |
 | :--- | :--- | :--- | :--- | :--- |
-| office_view2 | 8.6% | 33.9% | 8.6% | 25.8% |
-| office1b | 19.3% | 48.2% | 19.4% | 41.7% |
-| apartment | 9.3% | 22.0% | 9.2% | 21.3% |
-| kitchen | 4.8% | 19.1% | 4.8% | 13.2% |
+| office_view2 | 4.2% | 24.9% | 4.3% | 19.4% |
+| office1b | 16.0% | 40.2% | 16.1% | 36.3% |
+| apartment | 5.9% | 12.5% | 5.9% | 12.4% |
+| kitchen | 1.7% | 9.4% | 1.7% | 4.2% |
 
 - **Low photos repaint these Gaussians but do not move them.** The share of pixels stays the same.
-- **Possible gain on top of Low30:** if well-seen pixels with wrong depth were as good as those with right depth, well-seen pixels would gain 0.6 to 2.3 dB. This is an optimistic ceiling: pixels with wrong depth may also be harder.
+- **Possible gain on top of Low30:** if well-seen pixels with wrong depth were as good as those with right depth, well-seen pixels would gain 0.1 to 1.2 dB. This is an optimistic ceiling: pixels with wrong depth may also be harder.
 - **The finest view-dependent colour is learned for head height only.** The third colour degree adds 1.2 to 1.6 dB at head height and -0.2 to +0.2 dB from low down. Removing it is not a fix.
-- **Limit:** the mesh is not perfect. At head height 6 to 26% of pixels are also "in front", but there they do little harm.
+- **Corrected on 2026-12-28.** The mesh lacks some surfaces, such as a white tabletop, and the first version counted these as model errors (5 to 19% in front, 19 to 48% of the error, up to 2.3 dB). The numbers here leave them out, see `disputed.py` in [geometry_pipeline](../../geometry_pipeline/PLAN.md) and [diagnosis_corrected.txt](diagnosis_corrected.txt). [diagnosis.txt](diagnosis.txt) is the first version.
+- **Limit:** at head height 2 to 22% of pixels are also "in front", but there they do little harm.
 
 # Pilot (one seed)
 
