@@ -13,6 +13,7 @@ Question, flow chart and metrics: issue #6. **Everything here is a trial:** four
 | B1 | COLMAP | reference | 0% by definition / 98 to 99% | [raw](raw/) |
 | B2 | DMap | trial | 69 to 80% / 85 to 95% | [B2](B2_dmap_points.md) |
 | B3 | COLMAP + DMap | open | – | – |
+| B4 | VGGT-Omega depth, COLMAP cameras | trial | 70 to 75% / 77 to 92% | [B4](B4_omega_depth.md) |
 | B5 | GGPT | blocked | weights missing | – |
 | **C** | **Depth guidance in training** | | not set yet | |
 | C1 | None | reference | – | – |
