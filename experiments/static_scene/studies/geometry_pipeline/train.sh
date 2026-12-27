@@ -8,8 +8,9 @@ E=$PWD/experiments/static_scene/studies/geometry_pipeline; D=$PWD/data/geometry_
 RADE=/media/nguyen/conda/envs/radegs/bin/python
 for s in $seeds; do for r in $rooms; do
   m=$D/models/$r/${id}_s$s; ply=$m/point_cloud/iteration_30000/point_cloud.ply
+  mkdir -p $m; exec 9> $m/.lock; flock 9      # two queues may reach the same run: the second waits, then skips it
   if [ ! -f $m/done ]; then
-    mkdir -p $m; t=$(date +%s)
+    t=$(date +%s)
     $RADE ${TRAINER:-experiments/static_scene/studies/preprocessing_benchmark/train_seeded.py} $s -s $D/scenes/$r/${SCENE:-$id} -m $m -r 1 --use_decoupled_appearance 3 \
       --iterations 30000 --save_iterations 30000 --test_iterations 30000 --checkpoint_iterations 999999 "$@" > $m/train.out 2>&1 \
       && [ -f $ply ] && rm -rf $m/debug && echo $(( $(date +%s) - t )) > $m/done
