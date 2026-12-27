@@ -15,6 +15,7 @@
 | S-I11 | Clean the model, or repair low renders with a diffusion model and train on them | S-P6 | testing | Difix on renders: no PSNR gain, invents surfaces, not adopted. Difix3D: one room only, undecided. Cleaning the model is now S-I13 | robot_height_views |
 | S-I12 | Segment furniture and replace it with complete 3D assets | S-P6 | open | Count how many never-seen pixels lie on a few movable objects | – |
 | S-I13 | Remove stray Gaussians or correct their depth, then add low photos | S-P6 | open | Pilot in office1b: does the share of low pixels with the model in front shrink, and does it beat low photos alone? **Not approved** (issue #5) | – |
+| S-I14 | Choose each module of the pipeline by geometry: cameras, starting points, depth guidance, cleanup, backbone | S-P2, S-P5, S-P6 | open | Start RaDe-GS from DMap's points in one room and compare depth with the mesh. **Not approved** (issue #6) | geometry_pipeline, trial done |
 
 **Suggested order:** finish S-I4 to S-I6, since their inputs are ready. Then S-I7, because it tests the leading open explanation for S-P3.
 S-I9 can start as soon as the target of S-P5 is agreed.

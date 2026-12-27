@@ -1,0 +1,9 @@
+
+## apartment, 48 photos; 17.4% of their surface is a gap (COLMAP points come from the full photo set)
+COLMAP (current start)     points   380240 | within 5 cm of mesh  99.3%, median   0.1 cm | surface covered  68.7%, gaps covered   0.0%
+VGGT-Omega                 cameras  48 | centre   14.2 cm, 90%   27.3 | rotation  2.12 deg, 90%  4.65
+  own cameras              points   940244 | within 5 cm of mesh  21.2%, median  12.4 cm | surface covered  34.6%, gaps covered  33.7%
+  COLMAP cameras           points   940876 | within 5 cm of mesh  92.4%, median   1.4 cm | surface covered  91.2%, gaps covered  74.2%
+    photos used 48, scale against the global fit: 5 to 95% 0.88 to 1.02
+DMap                       cameras  48 | centre    0.3 cm, 90%    1.4 | rotation  0.07 deg, 90%  0.24
+  own cameras              points   534434 | within 5 cm of mesh  95.0%, median   0.5 cm | surface covered  88.2%, gaps covered  68.6%

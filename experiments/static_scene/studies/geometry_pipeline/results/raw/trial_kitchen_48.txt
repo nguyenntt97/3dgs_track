@@ -1,0 +1,9 @@
+
+## kitchen, 48 photos; 28.8% of their surface is a gap (COLMAP points come from the full photo set)
+COLMAP (current start)     points   162658 | within 5 cm of mesh  98.1%, median   0.2 cm | surface covered  52.9%, gaps covered   0.0%
+VGGT-Omega                 cameras  48 | centre   18.6 cm, 90%   36.0 | rotation  2.43 deg, 90%  5.29
+  own cameras              points  1046632 | within 5 cm of mesh  12.3%, median  19.0 cm | surface covered  19.8%, gaps covered  18.0%
+  COLMAP cameras           points  1056130 | within 5 cm of mesh  76.8%, median   2.2 cm | surface covered  83.8%, gaps covered  72.2%
+    photos used 48, scale against the global fit: 5 to 95% 0.91 to 1.04
+DMap                       cameras  48 | centre    0.2 cm, 90%    0.8 | rotation  0.05 deg, 90%  0.13
+  own cameras              points   583913 | within 5 cm of mesh  92.0%, median   0.7 cm | surface covered  87.4%, gaps covered  80.3%

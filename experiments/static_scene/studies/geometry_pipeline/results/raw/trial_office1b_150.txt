@@ -1,0 +1,9 @@
+
+## office1b, 150 photos; 17.5% of their surface is a gap (COLMAP points come from the full photo set)
+COLMAP (current start)     points   190358 | within 5 cm of mesh  99.2%, median   0.1 cm | surface covered  66.2%, gaps covered   0.0%
+VGGT-Omega                 cameras 150 | centre   24.3 cm, 90%   46.4 | rotation  2.55 deg, 90%  8.91
+  own cameras              points  1951581 | within 5 cm of mesh   5.8%, median  21.1 cm | surface covered  19.8%, gaps covered  18.5%
+  COLMAP cameras           points  1995380 | within 5 cm of mesh  83.5%, median   1.9 cm | surface covered  93.8%, gaps covered  71.4%
+    photos used 149, scale against the global fit: 5 to 95% 0.78 to 1.08
+DMap                       cameras 143 | centre    0.1 cm, 90%    0.8 | rotation  0.05 deg, 90%  0.37
+  own cameras              points   956719 | within 5 cm of mesh  93.8%, median   0.3 cm | surface covered  93.6%, gaps covered  69.5%

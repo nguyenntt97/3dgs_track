@@ -1,0 +1,27 @@
+# Results index: geometry pipeline
+
+Question, flow chart and metrics: issue #6. **Everything here is a trial:** four public rooms, 48 photos each, one run, no 3DGS training. No stage is decided yet.
+
+| ID | Candidate | Status | Main number (range over four rooms) | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| **A** | **Cameras** | | Median position error | |
+| A1 | COLMAP | reference | – | – |
+| A3 | GGPT, matching + bundle adjustment | blocked | weights missing | – |
+| **B** | **Starting points** | | Gaps covered / points within 5 cm of the mesh | |
+| B1 | COLMAP | reference | 0% by definition / 98 to 99% | [raw](raw/) |
+| B3 | COLMAP + DMap | open | – | – |
+| B5 | GGPT | blocked | weights missing | – |
+| **C** | **Depth guidance in training** | | not set yet | |
+| C1 | None | reference | – | – |
+| C2 | Loss toward the depth from stage B | open | – | – |
+| **D** | **Cleanup** | | not set yet | |
+| D1 | None | reference | – | – |
+| D2 | Prune stray Gaussians (issue #5) | open | – | – |
+| **E** | **Backbone** | | not set yet | |
+| E1 | RaDe-GS | reference | – | – |
+| E2 | PGSR | open | – | – |
+| **F** | **Low photos** | | not set yet | |
+| F1 | None | reference | – | – |
+| F2 | 30 real low photos | open | +1.37 dB PSNR in [robot_height_views](../../robot_height_views/results/summary.md), geometry not scored | – |
+
+**Gaps:** surface more than 10 cm from every COLMAP starting point, 17 to 29% of the surface. **Raw output** of the scorer: [raw/](raw/). **Local only:** predictions and point clouds in `data/geometry_pipeline/`.
