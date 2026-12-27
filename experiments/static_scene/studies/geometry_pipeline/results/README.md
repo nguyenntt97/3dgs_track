@@ -6,6 +6,7 @@ Question, flow chart and metrics: issue #6. **Everything here is a trial:** four
 | :--- | :--- | :--- | :--- | :--- |
 | **A** | **Cameras** | | Median position error | |
 | A1 | COLMAP | reference | – | – |
+| A2 | DMap | trial | 0.2 to 0.3 cm | [A2](A2_dmap.md) |
 | A3 | GGPT, matching + bundle adjustment | blocked | weights missing | – |
 | A4 | VGGT-Omega alone | rejected | 14 to 20 cm | [A4](A4_vggt_omega.md) |
 | **B** | **Starting points** | | Gaps covered / points within 5 cm of the mesh | |
