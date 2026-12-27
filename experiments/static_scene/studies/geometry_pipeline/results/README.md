@@ -11,6 +11,7 @@ Question, flow chart and metrics: issue #6. **Everything here is a trial:** four
 | A4 | VGGT-Omega alone | rejected | 14 to 20 cm | [A4](A4_vggt_omega.md) |
 | **B** | **Starting points** | | Gaps covered / points within 5 cm of the mesh | |
 | B1 | COLMAP | reference | 0% by definition / 98 to 99% | [raw](raw/) |
+| B2 | DMap | trial | 69 to 80% / 85 to 95% | [B2](B2_dmap_points.md) |
 | B3 | COLMAP + DMap | open | – | – |
 | B5 | GGPT | blocked | weights missing | – |
 | **C** | **Depth guidance in training** | | not set yet | |
