@@ -1,6 +1,6 @@
 # Results index: geometry pipeline
 
-Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers come from 48 photos per room, one run and no 3DGS training. **Training** numbers are changes against the baseline. No stage is decided yet.
+Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers come from 48 photos per room, one run and no 3DGS training. **Training** numbers are changes against the baseline. Stage B is decided: COLMAP's points stay.
 
 | ID | Candidate | Status | Main number (range over four rooms) | Result |
 | :--- | :--- | :--- | :--- | :--- |
@@ -11,8 +11,8 @@ Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers
 | A4 | VGGT-Omega alone | rejected | 14 to 20 cm | [A4](A4_vggt_omega.md) |
 | **B** | **Starting points** | | Gaps covered / points within 5 cm of the mesh | |
 | B1 | COLMAP | reference | 0% by definition / 98 to 99% | [raw](raw/) |
-| B2 | DMap | trial | 69 to 80% / 85 to 95% | [B2](B2_dmap_points.md) |
-| B3 | COLMAP + DMap | open | – | – |
+| B2 | DMap | rejected | Trial 69 to 80% / 85 to 95%. Training, three seeds: main numbers the same, robot-height PSNR 0.12 dB lower | [B2](B2_dmap_points.md) |
+| B3 | COLMAP + DMap | not adopted | Training, three seeds: 0.75 points fewer bad pixels, free-floor agreement 0.83 points higher, but robot-height PSNR 0.095 dB lower (limit 0.088) | [B3](B3_both_points.md) |
 | B4 | VGGT-Omega depth, COLMAP cameras | rejected | Trial 70 to 75% / 77 to 92%. Training, one seed: 2.6 points more bad pixels, free-floor agreement 3.6 points lower | [B4](B4_omega_depth.md) |
 | B5 | GGPT | rejected | 7% of points within 5 cm in office1b | [B5](B5_ggpt_points.md) |
 | **C** | **Depth guidance in training** | | not set yet | |
