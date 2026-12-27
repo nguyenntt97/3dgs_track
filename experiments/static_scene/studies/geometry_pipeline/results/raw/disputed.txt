@@ -1,0 +1,4 @@
+office_view2 {'test_low': 'off the mesh 12.0%, of which disputed 55%', 'test_high': 'off the mesh 11.2%, of which disputed 65%'} floor cells disputed 0.54%
+office1b {'test_low': 'off the mesh 22.1%, of which disputed 26%', 'test_high': 'off the mesh 29.4%, of which disputed 24%'} floor cells disputed 1.77%
+apartment {'test_low': 'off the mesh 15.3%, of which disputed 47%', 'test_high': 'off the mesh 14.4%, of which disputed 43%'} floor cells disputed 0.76%
+kitchen {'test_low': 'off the mesh 10.7%, of which disputed 77%', 'test_high': 'off the mesh 12.9%, of which disputed 76%'} floor cells disputed 0.61%

@@ -1,0 +1,4 @@
+office_view2  placed 471 of 474 | position median 0.15 cm, 90% 0.29, worst 1.1, over 5 cm 0 | rotation median 0.047 deg, 90% 0.108 | spots without any photo 0
+office1b      placed 483 of 501 | position median 0.14 cm, 90% 0.41, worst 13.1, over 5 cm 4 | rotation median 0.050 deg, 90% 0.273 | spots without any photo 0
+apartment     placed 831 of 834 | position median 0.15 cm, 90% 0.32, worst 4.2, over 5 cm 0 | rotation median 0.045 deg, 90% 0.115 | spots without any photo 0
+kitchen       placed 870 of 870 | position median 0.18 cm, 90% 0.39, worst 2.4, over 5 cm 0 | rotation median 0.051 deg, 90% 0.109 | spots without any photo 0

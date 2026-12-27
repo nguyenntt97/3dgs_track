@@ -6,15 +6,15 @@ Question, flow chart and metrics: issue #6. **Everything here is a trial:** four
 | :--- | :--- | :--- | :--- | :--- |
 | **A** | **Cameras** | | Median position error | |
 | A1 | COLMAP | reference | – | – |
-| A2 | DMap | trial | 0.2 to 0.3 cm | [A2](A2_dmap.md) |
-| A3 | GGPT, matching + bundle adjustment | blocked | weights missing | – |
+| A2 | DMap | trial | 0.2 to 0.3 cm with 48 photos, 0.1 to 0.2 cm with all | [A2](A2_dmap.md) |
+| A3 | GGPT, matching + bundle adjustment | rejected | 0.2 to 0.5 cm in three rooms, 35 cm in office1b | [A3](A3_ggpt.md) |
 | A4 | VGGT-Omega alone | rejected | 14 to 20 cm | [A4](A4_vggt_omega.md) |
 | **B** | **Starting points** | | Gaps covered / points within 5 cm of the mesh | |
 | B1 | COLMAP | reference | 0% by definition / 98 to 99% | [raw](raw/) |
 | B2 | DMap | trial | 69 to 80% / 85 to 95% | [B2](B2_dmap_points.md) |
 | B3 | COLMAP + DMap | open | – | – |
 | B4 | VGGT-Omega depth, COLMAP cameras | trial | 70 to 75% / 77 to 92% | [B4](B4_omega_depth.md) |
-| B5 | GGPT | blocked | weights missing | – |
+| B5 | GGPT | rejected | 7% of points within 5 cm in office1b | [B5](B5_ggpt_points.md) |
 | **C** | **Depth guidance in training** | | not set yet | |
 | C1 | None | reference | – | – |
 | C2 | Loss toward the depth from stage B | open | – | – |
