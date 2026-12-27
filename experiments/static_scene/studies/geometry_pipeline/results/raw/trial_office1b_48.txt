@@ -7,3 +7,6 @@ VGGT-Omega                 cameras  48 | centre   19.8 cm, 90%   38.4 | rotation
     photos used 47, scale against the global fit: 5 to 95% 0.80 to 1.08
 DMap                       cameras  44 | centre    0.2 cm, 90%    0.6 | rotation  0.04 deg, 90%  0.26
   own cameras              points   456282 | within 5 cm of mesh  95.0%, median   0.3 cm | surface covered  92.6%, gaps covered  68.7%
+GGPT, bundle adjustment    cameras  48 | centre   35.3 cm, 90%  484.3 | rotation  5.75 deg, 90% 107.06
+  triangulated points      points  1019141 | within 5 cm of mesh   7.0%, median  24.3 cm | surface covered  13.7%, gaps covered   8.5%
+  after its network        points  1103615 | within 5 cm of mesh   7.1%, median  23.8 cm | surface covered  11.5%, gaps covered  10.8%
