@@ -118,3 +118,10 @@ for n in map(int, sys.argv[2:]):
         w = np.concatenate([z["world_from_cam"][:, :9].reshape(-1, 3, 3), z["world_from_cam"][:, 9:, None]], 2)  # rotation first, then position
         q, R, t = cams("DMap", [str(k)[:-4] for k in z["names"]], w)
         points("  own cameras", q * np.asarray(o3d.io.read_point_cloud(str(f / "points.ply")).points) @ R.T + t, surf, gap)
+    f = D / f"{room}_ggpt{n}.npz"
+    if f.exists():
+        z = np.load(f)
+        c2w = np.linalg.inv(np.concatenate([z["w2c"], np.broadcast_to([0, 0, 0, 1.0], (n, 1, 4))], 1))
+        q, R, t = cams("GGPT, bundle adjustment", [str(k) for k in z["names"]], c2w)
+        points("  triangulated points", q * z["sfm"] @ R.T + t, surf, gap)
+        points("  after its network", q * z["net"] @ R.T + t, surf, gap)

@@ -2,7 +2,7 @@
 
 Written 2026-12-27. Track: static_scene. Problems: S-P2, S-P5, S-P6. Idea: S-I14. Issue #6 has the question, candidates and progress. Results: [results/README.md](results/README.md).
 
-**Status:** trial done. The ablation is **not approved**.
+**Status:** trial done. All steps of issue #6 approved by the user on 2026-12-28. The dataset with laser-scan ground truth still needs the user's choice.
 
 ```mermaid
 flowchart TD
@@ -48,6 +48,32 @@ $DMAP $G/trial_dmap.py office1b 48
 - Weights are links in `data/geometry_pipeline/weights/`, because the link in `data/dmap_vs_ggpt/weights/` points to the data drive's old folder.
 - Local only: predictions and point clouds in `data/geometry_pipeline/`.
 
-## Before the pilot
+## Scoring (fixed on 2026-12-28, before the first candidate was trained)
 
-Build the Splat-Nav map tool and the geometry scorer, fix their thresholds, and score the models of `robot_height_views` as the baseline. Then ask for approval.
+`score_model.py` measures, `compare.py` applies the rule.
+
+- **Primary, geometry:** `off5`, the share of pixels in held-out **low** views whose depth is more than 5 cm from the mesh.
+- **Primary, navigation:** `iou`, how well the free floor of the Splat-Nav map agrees with the mesh map.
+- **Adopt** if one of the two improves by more than twice the seed spread, with the 95% interval above zero and no room worse, and the other does not get worse by more than twice the spread.
+- **Guards:** PSNR and LPIPS, low and high, not worse by more than twice the spread.
+- **Also reported:** pixels in front of the surface, median depth error, floor height and spread, agreement between views, phantom and missing obstacles, routes found, routes through obstacles, wall distance error.
+- **Early stop:** every candidate first runs with seed 0 in all four rooms. If the mean of both primary metrics is no better than the reference, it is rejected there. Otherwise seeds 1 and 2 follow.
+- **Pixels scored:** surfaces that the training photos saw, from the labels of `robot_height_views`.
+
+**Where the mesh is wrong.** The mesh lacks some surfaces, for example a white tabletop in office_view2. `disputed.py` leaves out pixels where RaDe-GS (from COLMAP) and DMap agree within 3 cm and both are more than 5 cm from the mesh.
+One of the two alone never removes a pixel. Limit: a mistake that both share would be hidden.
+
+**Splat-Nav map** (`splat_map.py`): 5 cm cells, Gaussians as solid ellipsoids at one standard deviation, 0.1 to 1.8 m above a fitted floor plane, flattened to 2D. Two settings were chosen on office_view2, seed 0 of the reference
+([calibrate_map.txt](results/raw/calibrate_map.txt)): opacity of at least 0.5, and one filled cell blocks a column. Scored on floor within 1.5 m of a camera spot; robot radius 0.2 m.
+
+## Run
+
+```bash
+G=experiments/static_scene/studies/geometry_pipeline; RADE=/media/nguyen/conda/envs/radegs/bin/python
+$DMAP $G/run_dmap.py ROOM                  # cameras, points and depth from all training photos; needs up to the whole GPU
+$RADE $G/reference.py ROOM                 # what the mesh says about the held-out views and the floor
+$RADE $G/disputed.py ROOM                  # places where the mesh is wrong
+$RADE $G/make_scene.py ROOM B2 --cams colmap --points dmap
+bash $G/train.sh B2 "0" "office_view2 office1b apartment kitchen"
+$RADE $G/compare.py E1 B2                  # E1 is the reference, the base models of robot_height_views
+```
