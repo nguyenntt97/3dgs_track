@@ -17,7 +17,7 @@ Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers
 | B5 | GGPT | rejected | 7% of points within 5 cm in office1b | [B5](B5_ggpt_points.md) |
 | **C** | **Depth guidance in training** | | not set yet | |
 | C1 | None | reference | – | – |
-| C2 | Loss toward the depth from stage B | open | – | – |
+| C2 | Loss toward DMap's depth | decision open | Training, three seeds: 3.2 points fewer bad pixels, free-floor agreement 3.2 points higher, but head-height PSNR 0.11 dB lower (limit 0.05) | [C2](C2_depth_guidance.md) |
 | **D** | **Cleanup** | | not set yet | |
 | D1 | None | reference | – | – |
 | D2 | Prune stray Gaussians (issue #5) | open | – | – |
