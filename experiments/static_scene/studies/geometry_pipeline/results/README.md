@@ -26,6 +26,6 @@ Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers
 | E2 | PGSR | rejected | Training, one seed: 7.2 points more bad pixels, free-floor agreement 7.3 points lower | [E2](E2_pgsr.md) |
 | **F** | **Low photos** | | not set yet | |
 | F1 | None | reference | – | – |
-| F2 | 30 real low photos | open | +1.37 dB PSNR in [robot_height_views](../../robot_height_views/results/summary.md), geometry not scored | – |
+| F2 | 30 real low photos | rejected | Training on top of D2, one seed: main numbers no better, robot-height PSNR 1.6 dB higher | [F2](F2_low_photos.md) |
 
 **Gaps:** surface more than 10 cm from every COLMAP starting point, 17 to 29% of the surface. **Raw output** of the scorer: [raw/](raw/). **Local only:** predictions and point clouds in `data/geometry_pipeline/`.
