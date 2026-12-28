@@ -23,7 +23,7 @@ Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers
 | D2 | Prune stray Gaussians (issue #5) | open | – | – |
 | **E** | **Backbone** | | not set yet | |
 | E1 | RaDe-GS | reference | – | – |
-| E2 | PGSR | open | – | – |
+| E2 | PGSR | rejected | Training, one seed: 7.2 points more bad pixels, free-floor agreement 7.3 points lower | [E2](E2_pgsr.md) |
 | **F** | **Low photos** | | not set yet | |
 | F1 | None | reference | – | – |
 | F2 | 30 real low photos | open | +1.37 dB PSNR in [robot_height_views](../../robot_height_views/results/summary.md), geometry not scored | – |
