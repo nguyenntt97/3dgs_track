@@ -1,6 +1,6 @@
 # Results index: geometry pipeline
 
-Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers come from 48 photos per room, one run and no 3DGS training. **Training** numbers are changes against the baseline. Stages A and B are decided: COLMAP's cameras and points stay.
+Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers come from 48 photos per room, one run and no 3DGS training. **Training** numbers are changes against the baseline. Decided so far: COLMAP's cameras and points (A1, B1), pruning (D2) and RaDe-GS (E1). C2 waits for a decision on the image guard.
 
 | ID | Candidate | Status | Main number (range over four rooms) | Result |
 | :--- | :--- | :--- | :--- | :--- |
@@ -20,7 +20,7 @@ Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers
 | C2 | Loss toward DMap's depth | decision open | Training, three seeds: 3.2 points fewer bad pixels, free-floor agreement 3.2 points higher, but head-height PSNR 0.11 dB lower (limit 0.05) | [C2](C2_depth_guidance.md) |
 | **D** | **Cleanup** | | not set yet | |
 | D1 | None | reference | – | – |
-| D2 | Prune stray Gaussians (issue #5) | open | – | – |
+| D2 | Prune stray Gaussians (issue #5) | **adopted** | Training, three seeds: free-floor agreement 2.2 points higher, bad pixels and image quality the same | [D2](D2_prune.md) |
 | **E** | **Backbone** | | not set yet | |
 | E1 | RaDe-GS | reference | – | – |
 | E2 | PGSR | rejected | Training, one seed: 7.2 points more bad pixels, free-floor agreement 7.3 points lower | [E2](E2_pgsr.md) |
