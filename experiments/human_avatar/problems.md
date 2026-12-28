@@ -38,3 +38,9 @@ with relighting). They used different input and test cameras, so **A and B canno
 - **What is missing:** a simulator needs a skeleton with joint limits, a collision shape, contact with the floor, and motion that obeys physics.
 - **Evidence:** none. No study has tested this.
 - **Target:** to be agreed with the user: which simulator, and whether the person is replayed or controlled.
+
+## H-P7. A robot sees only part of the person · proposed
+
+- **What is hard:** a camera at about 0.43 m, 1 to 2 m away, sees mostly legs and hips. Pose, distance and identity must come from those parts.
+- **Evidence:** from the literature only. SAM 3D Body reports a joint error of 49 mm with the upper body cut off, against 35 mm for average views.
+- **Target:** distance error, visible-joint error and false accepts, as set in the [plan](studies/owner_model_tracking/PLAN.md).
