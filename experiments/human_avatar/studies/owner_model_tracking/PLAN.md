@@ -2,6 +2,9 @@
 
 Written 2026-12-28 as a **draft**. Track: human_avatar. Problems: H-P3, H-P4, H-P7. Idea: H-I7. Approved: **no**.
 
+**Changed 2026-12-28, before any run:** distance is judged on simulated and real robot clips instead of MVHumanNet, and a constant guess (D4) is
+added as a control. The reason is under [Data and metrics](#data-and-metrics). To start work, read [README.md](README.md).
+
 ## Question
 
 A person is registered once as a deformable Gaussian avatar. Does that avatar let one low, moving camera estimate **identity, distance and pose**
@@ -98,6 +101,7 @@ $u_k$ is the point found in the image and $w_k$ falls with its uncertainty. Join
 | ID | Distance from | Role |
 | :--- | :--- | :--- |
 | **D3** | Generic body size | Control |
+| **D4** | One constant distance, the median of the development clips | Control: shows whether the test has enough variation |
 | **D1** | Registered bone lengths | Main idea |
 | **D2** | D1 and foot contact with the floor, using camera height and tilt | Works without knowing who it is, when a foot is visible |
 
@@ -139,10 +143,21 @@ Each cue gives a score for "same person" against "other person", and only visibl
 
 ## Data and metrics
 
-- **MVHumanNet, seven local subjects.** Images are cropped to legs only, hips down, one side, and full body. Subjects 100001 to 100006 are for
-  development and 100007 for test. Each person is registered in turn and the others act as strangers. **Seven people make this a pilot, not proof.**
-- **Our own robot recordings,** if they have usable depth. They test the real camera height, motion and light. The user selects them.
-- **Truth:** distance from calibrated cameras or depth. Pose from the dataset's body fits, which are estimates themselves.
+- **Simulated robot clips** with true positions, and **our own robot recordings** with depth. Distance and identity are judged here. The user
+  selects the clips.
+- **MVHumanNet, seven subjects:** only for checking code and leg pose, on images cropped to legs only, hips down, one side and full body.
+  Subjects 100001 to 100006 are for development and 100007 for test.
+
+Measured on MVHumanNet, and why it cannot judge distance:
+
+| Fact | Consequence |
+| :--- | :--- |
+| Cameras are 1.1 to 2.1 m above the feet | No view from robot height |
+| 90% of views have the pelvis 1.97 to 2.45 m away | A constant 2.17 m is wrong by only 12 cm (median) |
+| Leg length differs by 2.5% on average from the mean of the others | Perfect bone lengths could gain only about 5 cm |
+| Leg lengths nearly match in 100001/100002 and 100005/100006 | Possibly the same person in other clothes. Check before using them as strangers |
+
+- **Truth:** distance from the simulator, calibrated cameras or depth. Depth is never an input when it is also the truth. Pose from the dataset's body fits, which are estimates themselves.
 
 | Output | Metric |
 | :--- | :--- |
@@ -162,13 +177,13 @@ Limits marked * are proposals to confirm.
 
 | # | Deliverable | Stop and report if |
 | :--- | :--- | :--- |
-| 1 | Crop list, truth check, one scorer. Confirm that the dataset's scale is in meters | Body fits do not line up with the images |
-| 2 | C1 against C2 on all crops | Neither keeps visible-joint error under 8 cm* on legs-only crops |
-| 3 | D3, D1, D2 with bone lengths from the dataset | D1 is not at least 30%* better than D3. The person model then does not help distance |
-| 4 | A1, A2, A3 against A4 on one development person, then on all six | No Gaussian avatar beats A4 in step 5 |
+| 1 | Inspect one simulated and one real clip: true distance, camera height and tilt. Frame list and one scorer | Neither has a usable true distance |
+| 2 | C1 against C2 on MVHumanNet crops and the clips of step 1 | Neither keeps visible-joint error under 8 cm* when only legs are visible |
+| 3 | D3, D4, D1, D2 on the clips. Bone lengths come from the simulated body or a separate full-body clip, never from test frames | D1 does not beat both D3 and D4 by 30%*. The person model then does not help distance |
+| 4 | A1, A2, A3 against A4 on one development person, then on the others | No Gaussian avatar beats A4 in step 5 |
 | 5 | E1 to E3, then E4 if needed | E2 does not improve on E1. Then drop rendering from the live loop |
 | 6 | F1 to F4 and OCL-RPF | F4 accepts more strangers than F1 |
-| 7 | Frozen pipeline on 100007 and on robot recordings | – |
+| 7 | Frozen pipeline on new recordings that were not used in development | – |
 | 8 | `outputs/owner_model_tracking/summary.md` | – |
 
 **Steps 1 to 3 come first on purpose.** They need no avatar and no training, and they can prove the main idea wrong.
@@ -183,7 +198,7 @@ Limits marked * are proposals to confirm.
 
 | Risk | Handling |
 | :--- | :--- |
-| Crops of a studio dataset do not show robot height, blur or light | Step 7 on robot recordings, reported in its own table |
+| Simulated clips lack real blur and light | Report simulated and real clips in separate tables |
 | A bent or foreshortened leg makes size ambiguous | Use all visible bones, the distance uncertainty and several frames |
 | No foot visible, so no floor distance | Use D1 alone, and give the size cue no weight |
 | Camera tilt changes while a legged robot walks | Take tilt per frame from the motion sensor. Report distance error against tilt error |
