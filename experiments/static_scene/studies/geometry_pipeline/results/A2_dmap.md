@@ -1,8 +1,26 @@
 # A2: DMap cameras
 
-**Verdict: open, trial passed.** Matches COLMAP's cameras to 0.2 cm, also with all photos of a room. Training with them is running.
+**Verdict: not adopted.** Matches COLMAP's cameras to 0.2 cm, and the trained 3DGS has about the same geometry. Neither main number improves by more than twice the seed spread, and head-height PSNR drops by 0.33 dB. COLMAP (A1) stays.
 
 **Change against A1:** cameras from DMap: VGGT-Omega, dense matching, dense bundle adjustment. Command: `trial_omega.py ROOM 48` (chooses the photos), `trial_dmap.py ROOM 48`, `score_trial.py ROOM 48`.
+
+## Training result
+
+RaDe-GS, 30,000 steps, seeds 0 to 2. Cameras from DMap on all training photos, starting points from COLMAP. Commands: `make_scene.py ROOM A2 --cams dmap --points colmap`, `train.sh A2 "0 1 2" "office_view2 office1b apartment kitchen"`, `compare.py E1 A2`.
+
+| Change against A1 | Mean | Twice the seed spread | Rule | office_view2 | office1b | apartment | kitchen |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Robot-height pixels more than 5 cm off (**main**) | -0.28 points (95% interval -0.58 to 0.00) | 0.70 | same | +0.26 | -1.48 | +0.10 | -0.02 |
+| Free-floor agreement (**main**) | +0.63 points | 0.82 | same | +0.04 | +1.34 | +1.13 | -0.01 |
+| PSNR, robot height (guard) | +0.01 dB | 0.05 | same | -0.09 | +0.09 | +0.01 | +0.04 |
+| PSNR, head height (guard) | **-0.33 dB** | 0.04 | **worse** | -0.15 | -0.11 | -0.51 | -0.54 |
+
+- **Use as a fallback:** where COLMAP fails or is too slow, DMap gives about the same geometry here, with 2.4 to 3 minutes per room for the cameras.
+- The test photos are placed with COLMAP's cameras, which may explain part of the PSNR loss. This was not tested.
+
+Full table: [raw/A2_vs_E1.txt](raw/A2_vs_E1.txt).
+
+## Trial result
 
 | Room | Photos placed | Position error, median / 90% | Rotation error, median / 90% |
 | :--- | :--- | :--- | :--- |

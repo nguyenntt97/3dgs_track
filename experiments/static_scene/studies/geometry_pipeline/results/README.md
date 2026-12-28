@@ -1,12 +1,12 @@
 # Results index: geometry pipeline
 
-Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers come from 48 photos per room, one run and no 3DGS training. **Training** numbers are changes against the baseline. Stage B is decided: COLMAP's points stay.
+Question, flow chart and metrics: issue #6. Four public rooms. **Trial** numbers come from 48 photos per room, one run and no 3DGS training. **Training** numbers are changes against the baseline. Stages A and B are decided: COLMAP's cameras and points stay.
 
 | ID | Candidate | Status | Main number (range over four rooms) | Result |
 | :--- | :--- | :--- | :--- | :--- |
 | **A** | **Cameras** | | Median position error | |
 | A1 | COLMAP | reference | – | – |
-| A2 | DMap | trial | 0.2 to 0.3 cm with 48 photos, 0.1 to 0.2 cm with all | [A2](A2_dmap.md) |
+| A2 | DMap | not adopted | 0.1 to 0.2 cm with all photos. Training, three seeds: main numbers the same, head-height PSNR 0.33 dB lower | [A2](A2_dmap.md) |
 | A3 | GGPT, matching + bundle adjustment | rejected | 0.2 to 0.5 cm in three rooms, 35 cm in office1b | [A3](A3_ggpt.md) |
 | A4 | VGGT-Omega alone | rejected | 14 to 20 cm | [A4](A4_vggt_omega.md) |
 | **B** | **Starting points** | | Gaps covered / points within 5 cm of the mesh | |
