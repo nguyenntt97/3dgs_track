@@ -8,6 +8,7 @@
 | H-I4 | Score tracking on body-surface points | H-P4 | open | Run it on the existing pilot models | option1_avatar, step 1 |
 | H-I5 | Track several people with a shared image encoder and one avatar each | H-P5 | open | Two subjects composited into one scene | [full note](../../survey/ideas/01_multi_subject_lightweight_avatar_tracking.md) |
 | H-I6 | Export the rig and its motion to a simulator, and check foot sliding and floor contact | H-P6 | open | Replay one dataset sequence | – |
+| H-I7 | Register a person once as an avatar, then use its fixed bone lengths and visible parts to estimate pose, distance and identity | H-P3, H-P4, H-P7 | open | Distance error with the person's bone lengths against a generic body, on legs-only crops | [owner_model_tracking](studies/owner_model_tracking/PLAN.md) |
 
 **Suggested order:** H-I4 first, so that later changes are judged on tracking too. Then H-I2, whose pilot groups in
 [dmap_vs_ggpt](../static_scene/studies/dmap_vs_ggpt/README.md) already include people. H-I5 waits until one person works.
