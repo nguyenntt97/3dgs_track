@@ -2,7 +2,7 @@
 
 Written 2026-12-27. Track: static_scene. Problem: S-P6. Idea: S-I11, with S-I10 as the reference. Issues: #3 (step C), #4. Approved 2026-12-27: dataset, Difix weights, and the pilot (steps 1 to 3). Step 4 approved the same day, without Difix3D. Steps 5 and 6 are not approved.
 
-**Status:** steps 1 to 3 done. Step 4 paused at 07:45 on 2026-12-27: seed 2 of office1b, apartment and kitchen is missing. The gap is real, and both Difix variants beat Cont on LPIPS, so neither stop condition applies. See [results/summary.md](results/summary.md).
+**Status:** steps 1 to 3 done. Step 4 finished on 2026-12-28: four rooms, three seeds, without Difix3D. The gap is real, and both Difix variants beat Cont on LPIPS, so neither stop condition applies. See [results/summary.md](results/summary.md).
 
 **Added 2026-12-27, after the results:** `diagnose.py` checks where the low-view error comes from. It found wrong depth on well-seen surfaces, which leads to idea S-I13 (issue #5). That needs its own plan and approval.
 

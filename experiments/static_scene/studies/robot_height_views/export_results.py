@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 O, R = HERE.parents[3] / "outputs/robot_height_views", HERE / "results"
 R.mkdir(exist_ok=True)
-for f in ("summary.md", "all_rooms.txt", "pilot_office_view2.txt", "diagnosis.txt"):
+for f in ("all_rooms.txt", "pilot_office_view2.txt", "diagnosis.txt"):   # summary.md is edited in results/ directly
     shutil.copyfile(O / f, R / f)
 shutil.copyfile(O / "run_full.log", R / "run_log.txt")  # *.log is ignored by git
 (R / "labels.txt").write_text("".join(f.read_text() for f in sorted(O.glob("labels_*.txt"))))

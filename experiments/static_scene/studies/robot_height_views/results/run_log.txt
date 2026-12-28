@@ -7,3 +7,25 @@
 06:30:19 finished apartment seed 1
 07:12:15 finished kitchen seed 1
 07:36:06 finished office_view2 seed 2
+01:15:24 finished office_view2 seed 0
+01:15:24 finished office1b seed 0
+01:15:24 finished apartment seed 0
+01:15:24 finished kitchen seed 0
+01:15:24 finished office_view2 seed 1
+01:15:24 finished office1b seed 1
+01:15:24 finished apartment seed 1
+01:15:24 finished kitchen seed 1
+01:15:24 finished office_view2 seed 2
+15:45:09 finished office_view2 seed 0
+15:45:09 finished office1b seed 0
+15:45:09 finished apartment seed 0
+15:45:09 finished kitchen seed 0
+15:45:09 finished office_view2 seed 1
+15:45:09 finished office1b seed 1
+15:45:09 finished apartment seed 1
+15:45:09 finished kitchen seed 1
+15:45:09 finished office_view2 seed 2
+16:03:26 finished office1b seed 2
+16:26:03 finished apartment seed 2
+16:56:50 finished kitchen seed 2
+16:56:50 ALL DONE

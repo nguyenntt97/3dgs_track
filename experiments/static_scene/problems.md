@@ -37,6 +37,6 @@
 
 - **What may fail:** a quadruped's camera sits at about 0.43 m. Undersides and low sides of furniture may be missing, and floaters may show.
 - **Evidence for our room:** indirect. The recording cameras were 1.17 to 1.67 m above the floor. No render from 0.43 m has been made yet.
-- **Evidence from four public rooms (provisional):** low views are 5.4 to 6.9 dB worse than head-height views. 78 to 90% of that error is on surfaces the training photos
+- **Evidence from four public rooms (three seeds):** low views are 5.5 to 6.9 dB worse than head-height views. 78 to 90% of that error is on surfaces the training photos
   saw well. Of the error on those surfaces, 9 to 40% is where Gaussians float in front of them ([results](studies/robot_height_views/results/summary.md)).
 - **Target:** to be confirmed: at least 90% of pixels at 0.43 m were seen in the recording and look close to a 1.5 m control.

@@ -1,19 +1,18 @@
 # Robot-height views: four rooms
 
-**Status, 2026-12-27 07:45: paused.** Three seeds for office_view2, two for office1b, apartment and kitchen. Seed 2 of those three rooms is missing, so the three-seed rule is not met yet.
-Continue with `bash experiments/static_scene/studies/robot_height_views/run_full.sh` (about 1 h 50 min), then `summarize.py`. All numbers: `all_rooms.txt`. Pictures, local only: `outputs/robot_height_views/<room>.jpg`.
+**Status, 2026-12-28: complete.** Four rooms, three seeds. The third seed changed no conclusion. All numbers: `all_rooms.txt`. Pictures, local only: `outputs/robot_height_views/<room>.jpg`.
 
 Held-out low photos. Gains are over Cont (extra training only), with 95% intervals over spots.
 
 | Room | Cont, low / head height | Low30 PSNR gain | Low30 LPIPS gain | DifixPost PSNR gain | DifixPost LPIPS gain |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | office_view2 | 21.83 / 28.58 dB | +2.02 [1.38, 2.75] | +0.021 | -0.08 [-0.39, 0.20] | +0.082 |
-| office1b | 24.13 / 31.01 dB | +1.36 [0.79, 1.98] | +0.012 | +0.67 [0.36, 0.93] | +0.106 |
-| apartment | 26.39 / 31.82 dB | +0.91 [0.69, 1.16] | +0.011 | -0.24 [-0.54, 0.05] | +0.067 |
-| kitchen | 26.10 / 31.97 dB | +1.20 [1.01, 1.39] | +0.011 | -0.54 [-0.68, -0.39] | +0.059 |
-| **Mean** | 24.61 / 30.85 dB | **+1.37** | +0.014 | -0.05 | **+0.078** |
+| office1b | 24.09 / 31.04 dB | +1.36 [0.79, 2.01] | +0.012 | +0.69 [0.39, 0.95] | +0.106 |
+| apartment | 26.36 / 31.86 dB | +0.93 [0.70, 1.18] | +0.011 | -0.23 [-0.53, 0.08] | +0.067 |
+| kitchen | 26.11 / 31.95 dB | +1.20 [1.02, 1.40] | +0.011 | -0.52 [-0.66, -0.36] | +0.059 |
+| **Mean** | 24.60 / 30.86 dB | **+1.38** | +0.014 | -0.03 | **+0.078** |
 
-- Low views are 5.4 to 6.9 dB worse than head-height views. 1.3 to 2.0% of low pixels show surfaces no training photo saw.
+- Low views are 5.5 to 6.9 dB worse than head-height views. 1.3 to 2.0% of low pixels show surfaces no training photo saw.
 - High30 gains 0.04 dB on average, so Low30 helps because the photos are low, not because there are more of them.
 - DifixPost lowers SSIM in every room (-0.009 to -0.031). It fails the PSNR guard in kitchen and apartment, so it is not adopted.
 
